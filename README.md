@@ -55,7 +55,7 @@ uv run cliffordstf-train \
   seed=1 output_root=outputs
 ```
 
-Use the corresponding settings in SI Section S13 for OC20 and OC22. The larger rMD17 comparison uses energy-gradient forces and the separate settings in SI Section S15. `clifford_stf_full_10m` retains the larger architecture required by that comparison; `clifford_stf` and the configurable STF flags support the ablations.
+Use the corresponding settings in SI Section S5 (Table S1) for OC20 and OC22 training and Section S10 (Table S7) for the matched catalyst comparisons. The larger rMD17 comparison uses energy-gradient forces and the separate settings in SI Section S11 (Table S8). `clifford_stf_full_10m` retains the larger architecture required by that comparison; `clifford_stf` and the configurable STF flags support the ablations.
 
 `load_config` merges packaged defaults, the selected dataset and model YAMLs, an optional `--config` file, and CLI overrides. The CLI supports the existing `legacy` and `lightning` training engines. It writes configuration snapshots, manifests, checkpoints and metrics under `output_root`. The legacy trainer evaluates the best checkpoint on the test loader when training ends; `src/cliffordstf/training/evaluate.py` contains the evaluation routines. GPU training is needed for the reported runs.
 

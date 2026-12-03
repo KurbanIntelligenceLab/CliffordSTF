@@ -24,7 +24,8 @@
     ],
     "sources": [
       "experiments/molecular/compare_force_architectures.py",
-      "experiments/molecular/clebsch_gordan_verification.py"
+      "experiments/molecular/clebsch_gordan_verification.py",
+      "experiments/molecular/direct_force_dynamics.py"
     ]
   },
   "historical_benchmarks": {

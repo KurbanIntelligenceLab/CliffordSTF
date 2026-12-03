@@ -62,6 +62,36 @@ if TYPE_CHECKING:
 PRIMARY_METRIC = "energy_mae"
 
 
+def _monitor_value(val_metrics: dict, cfg: object) -> float:
+    """Value used for early-stopping, best-checkpoint, and plateau LR.
+
+    ``cfg.training.monitor_metric`` selects it (default ``"energy_mae"`` for
+    backward compatibility):
+      * ``"energy_mae"`` — energy MAE only (legacy).
+      * ``"force_mae"`` — force MAE only.
+      * ``"combined"`` — ``energy_weight*energy_mae + force_weight*force_mae``
+        using the dataset loss weights; the right monitor when forces are the
+        scientific target (energy alone plateaus in ~1 epoch on E0-referenced
+        data and would early-stop before forces converge).
+    """
+    try:
+        mode = cfg.training.get("monitor_metric", "energy_mae")  # type: ignore[attr-defined]
+    except Exception:
+        mode = "energy_mae"
+    if mode == "force_mae":
+        return float(val_metrics.get("force_mae", float("inf")))
+    if mode == "combined":
+        try:
+            ew = float(cfg.dataset.get("energy_weight", 1.0))  # type: ignore[attr-defined]
+            fw = float(cfg.dataset.get("force_weight", 1.0))  # type: ignore[attr-defined]
+        except Exception:
+            ew, fw = 1.0, 1.0
+        return ew * float(val_metrics.get("energy_mae", float("inf"))) + fw * float(
+            val_metrics.get("force_mae", float("inf"))
+        )
+    return float(val_metrics.get("energy_mae", float("inf")))
+
+
 def resolve_device(cfg: DictConfig) -> torch.device:
     """Resolve a torch device from ``cfg.device``. ``"auto"`` picks CUDA when available."""
     d = cfg.get("device", "auto")
@@ -262,28 +292,36 @@ def train_one_run(
             last_val_metrics = val_metrics
 
             if scheduler is not None and isinstance(scheduler, ReduceLROnPlateau):
-                scheduler.step(val_metrics[PRIMARY_METRIC])
+                scheduler.step(_monitor_value(val_metrics, cfg))
 
             logs["val_metrics"].append(val_metrics)
 
-            val_primary = val_metrics[PRIMARY_METRIC]
+            val_primary = _monitor_value(val_metrics, cfg)
             if val_primary < best_val:
                 best_val = val_primary
                 best_epoch = epoch
                 es_counter = 0
-                save_checkpoint(
-                    model_dir / "ckpt_best_val.pth",
-                    model,
-                    optimizer,
-                    epoch,
-                    metrics={f"best_val_{PRIMARY_METRIC}": best_val},
-                    cfg=cfg,
-                )
+                # Save the EMA weights (what val was measured with) so a later
+                # standalone re-eval of ckpt_best_val.pth reproduces val metrics.
+                if hasattr(model, "apply_ema"):
+                    cast("_EmaModule", model).apply_ema()
+                try:
+                    save_checkpoint(
+                        model_dir / "ckpt_best_val.pth",
+                        model,
+                        optimizer,
+                        epoch,
+                        metrics={"best_val_monitor": best_val, **val_metrics},
+                        cfg=cfg,
+                    )
+                finally:
+                    if hasattr(model, "restore_from_ema"):
+                        cast("_EmaModule", model).restore_from_ema()
             else:
                 es_counter += 1
         else:
             val_metrics = last_val_metrics if last_val_metrics is not None else {}
-            val_primary = val_metrics.get(PRIMARY_METRIC, float("inf"))
+            val_primary = _monitor_value(val_metrics, cfg)
 
         logs["train_loss"].append(train_loss)
         logs["duration"].append(duration)
@@ -336,6 +374,10 @@ def train_one_run(
     logs["total_duration_sec"] = total_duration
 
     if "test" in loaders:
+        if device.type == "cuda":
+            import gc as _gc
+            _gc.collect()
+            torch.cuda.empty_cache()
         if hasattr(model, "apply_ema"):
             cast("_EmaModule", model).apply_ema()
         try:

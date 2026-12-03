@@ -11,9 +11,9 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING
 
 from cliffordstf.domain import ModelFactory
-from cliffordstf.models.wrapper import CliffordSTFWrapper
 
 if TYPE_CHECKING:
+    from cliffordstf.models.wrapper import CliffordSTFWrapper
     from omegaconf import DictConfig
     from torch import nn
 
@@ -45,6 +45,8 @@ def _build(cfg: DictConfig) -> CliffordSTFWrapper:
     ``clifford_stf_full`` / ``clifford_stf_full_10m``. The variants differ only
     in YAML hyperparameters; the factory body is shared.
     """
+    from cliffordstf.models.wrapper import CliffordSTFWrapper
+
     _check_interface(cfg)
     m = cfg.model
     return CliffordSTFWrapper(
@@ -59,6 +61,8 @@ def _build(cfg: DictConfig) -> CliffordSTFWrapper:
         use_attention=m.get("use_attention", True),
         use_self_interaction=m.get("use_self_interaction", False),
         max_body_order=m.get("max_body_order", 3),
+        use_edge_qv=m.get("use_edge_qv", False),
+        use_edge_stf2=m.get("use_edge_stf2", False),
         use_l2=m.get("use_l2", True),
         use_multiscale=m.get("use_multiscale", True),
         use_gp_readout=m.get("use_gp_readout", False),
@@ -69,6 +73,8 @@ def _build(cfg: DictConfig) -> CliffordSTFWrapper:
         routing_mode=m.get("routing_mode", "none"),
         use_cross_track=m.get("use_cross_track", True),
         skip_clifford_output=m.get("skip_clifford_output", False),
+        energy_readout_divisor=m.get("energy_readout_divisor", 1.),
+        norm_eps=m.get("norm_eps", 1e-8),
         use_compile=m.get("use_compile", False),
         compile_mode=m.get("compile_mode", "reduce-overhead"),
     )

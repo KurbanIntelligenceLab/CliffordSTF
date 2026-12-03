@@ -17,7 +17,7 @@ from cliffordstf.io.config import load_config  # noqa: E402
 
 
 def test_mace_variants_are_registered_in_catalog() -> None:
-    for name in ("mace_l1", "mace_l2", "mace_l3", "mace_l2_10m"):
+    for name in ("mace_l1", "mace_l2", "mace_l3"):
         assert name in AVAILABLE_MODELS
 
 

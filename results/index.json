@@ -1,0 +1,39 @@
+{
+  "frozen_readouts": {
+    "records": [
+      "conservative_readouts/fits/*.json",
+      "conservative_readouts/splits.npz",
+      "conservative_readouts/scores.json"
+    ],
+    "command": "python experiments/molecular/score_readouts.py MOLECULE TRAJECTORY [--set expanded]",
+    "settings": "Molecule, arm and partition in each coefficient record"
+  },
+  "molecular_confirmation": {
+    "records": [
+      "measurements/*.json",
+      "molecular_runs/**/*.json"
+    ],
+    "sources": [
+      "experiments/molecular/rank2_molecular_screen.py",
+      "experiments/molecular/rank2_neural_confirmation.py",
+      "experiments/molecular/rank2_neural_dynamics.py"
+    ]
+  },
+  "architecture_and_controls": {
+    "records": [
+      "diagnostics/*.json",
+      "diagnostics/*.jsonl"
+    ],
+    "sources": [
+      "experiments/molecular/rmd17_architecture.py",
+      "experiments/molecular/reviewer_couplings.py"
+    ]
+  },
+  "historical_benchmarks": {
+    "records": [
+      "benchmarks/*.json",
+      "benchmarks/*.csv"
+    ],
+    "settings": "Original recorded training and model fields in source_results.json"
+  }
+}

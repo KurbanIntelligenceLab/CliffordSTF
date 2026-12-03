@@ -1,0 +1,482 @@
+[
+  {
+    "molecule": "ethanol",
+    "seed": 1,
+    "variant": "l1",
+    "raw_float64_target_scores": {
+      "energy_mae": 2.987747651856771,
+      "force_mae": 20.069586776109443,
+      "energy_rmse": 3.8787426302120775,
+      "force_rmse": 27.38696273188965,
+      "cosine": 0.012556107736486308
+    },
+    "zero_force_mae": 20.06629211537139,
+    "delta": {
+      "energy_mae": -9.609814322919519e-05,
+      "force_mae": 1.1291415802361371e-08,
+      "energy_rmse": -0.00023946245028927393,
+      "force_rmse": -1.5629382232873468e-09,
+      "cosine": 3.669643812778678e-09
+    }
+  },
+  {
+    "molecule": "ethanol",
+    "seed": 1,
+    "variant": "edge",
+    "raw_float64_target_scores": {
+      "energy_mae": 3.3044501718100507,
+      "force_mae": 18.32365731332979,
+      "energy_rmse": 4.1239311304852055,
+      "force_rmse": 24.79406103985959,
+      "cosine": 0.3834205512515199
+    },
+    "zero_force_mae": 20.06629211537139,
+    "delta": {
+      "energy_mae": 0.0004970468100506942,
+      "force_mae": -1.2095043189219723e-08,
+      "energy_rmse": 0.00040171103796726726,
+      "force_rmse": -9.220538998988559e-09,
+      "cosine": 1.3458159031642936e-09
+    }
+  },
+  {
+    "molecule": "ethanol",
+    "seed": 1,
+    "variant": "full",
+    "raw_float64_target_scores": {
+      "energy_mae": 2.9539159317844312,
+      "force_mae": 18.648495212900798,
+      "energy_rmse": 3.713011930756425,
+      "force_rmse": 25.46335403757733,
+      "cosine": 0.339702281140786
+    },
+    "zero_force_mae": 20.06629211537139,
+    "delta": {
+      "energy_mae": 7.999428443117296e-05,
+      "force_mae": 1.538416327662162e-08,
+      "energy_rmse": 0.000164897378707618,
+      "force_rmse": 4.161471167662967e-10,
+      "cosine": -8.272533769115853e-10
+    }
+  },
+  {
+    "molecule": "ethanol",
+    "seed": 2,
+    "variant": "l1",
+    "raw_float64_target_scores": {
+      "energy_mae": 3.3485935625460406,
+      "force_mae": 20.069194301092082,
+      "energy_rmse": 4.368609587836579,
+      "force_rmse": 27.387697370761355,
+      "cosine": 0.0077200033848636085
+    },
+    "zero_force_mae": 20.06629211537139,
+    "delta": {
+      "energy_mae": -3.143745395961517e-05,
+      "force_mae": 1.8268266899212904e-09,
+      "energy_rmse": -9.729790382628778e-05,
+      "force_rmse": -9.917084042854185e-09,
+      "cosine": -5.784178615242386e-09
+    }
+  },
+  {
+    "molecule": "ethanol",
+    "seed": 2,
+    "variant": "edge",
+    "raw_float64_target_scores": {
+      "energy_mae": 3.2760375357714073,
+      "force_mae": 15.627173654148994,
+      "energy_rmse": 3.977945790196096,
+      "force_rmse": 22.467594597353276,
+      "cosine": 0.794732072791306
+    },
+    "zero_force_mae": 20.06629211537139,
+    "delta": {
+      "energy_mae": 0.00023284827140734876,
+      "force_mae": -1.0723239185495004e-08,
+      "energy_rmse": 0.00020912507473846986,
+      "force_rmse": -3.888338540036784e-09,
+      "cosine": 4.440000589411852e-10
+    }
+  },
+  {
+    "molecule": "ethanol",
+    "seed": 2,
+    "variant": "full",
+    "raw_float64_target_scores": {
+      "energy_mae": 2.9111593235658075,
+      "force_mae": 19.9928103029819,
+      "energy_rmse": 3.736750527589458,
+      "force_rmse": 27.289106398221524,
+      "cosine": 0.12242028072295343
+    },
+    "zero_force_mae": 20.06629211537139,
+    "delta": {
+      "energy_mae": 0.00015932356580750096,
+      "force_mae": -1.6497025967510126e-10,
+      "energy_rmse": 0.00018729580061949136,
+      "force_rmse": -6.618090964138901e-09,
+      "cosine": -1.4370339224134554e-09
+    }
+  },
+  {
+    "molecule": "ethanol",
+    "seed": 3,
+    "variant": "l1",
+    "raw_float64_target_scores": {
+      "energy_mae": 3.4086912810338834,
+      "force_mae": 20.065522461000263,
+      "energy_rmse": 4.2249046483572394,
+      "force_rmse": 27.392047437003626,
+      "cosine": 0.026650402885750952
+    },
+    "zero_force_mae": 20.06629211537139,
+    "delta": {
+      "energy_mae": 0.00012878103388347384,
+      "force_mae": -4.02231492557803e-09,
+      "energy_rmse": 0.00011394995424041099,
+      "force_rmse": -5.221551191425533e-09,
+      "cosine": 1.3683247564177936e-07
+    }
+  },
+  {
+    "molecule": "ethanol",
+    "seed": 3,
+    "variant": "edge",
+    "raw_float64_target_scores": {
+      "energy_mae": 3.2034238430862025,
+      "force_mae": 19.980167792326494,
+      "energy_rmse": 4.124684821657414,
+      "force_rmse": 27.073473236113948,
+      "cosine": 0.13320502326013373
+    },
+    "zero_force_mae": 20.06629211537139,
+    "delta": {
+      "energy_mae": 4.1030586202417396e-05,
+      "force_mae": -4.557627164558653e-09,
+      "energy_rmse": 0.00019307236982424314,
+      "force_rmse": -4.000121123226563e-09,
+      "cosine": -6.13814943317692e-10
+    }
+  },
+  {
+    "molecule": "ethanol",
+    "seed": 3,
+    "variant": "full",
+    "raw_float64_target_scores": {
+      "energy_mae": 3.2097779742805868,
+      "force_mae": 19.965410821640475,
+      "energy_rmse": 4.214717032104392,
+      "force_rmse": 27.201083004526282,
+      "cosine": 0.08465471801706081
+    },
+    "zero_force_mae": 20.06629211537139,
+    "delta": {
+      "energy_mae": 0.00020766178058684304,
+      "force_mae": 8.064340306646045e-09,
+      "energy_rmse": 7.514485074722188e-05,
+      "force_rmse": 3.5027731826176023e-09,
+      "cosine": -1.1097883306776524e-09
+    }
+  },
+  {
+    "molecule": "ethanol",
+    "seed": 4,
+    "variant": "l1",
+    "raw_float64_target_scores": {
+      "energy_mae": 3.2282026150238234,
+      "force_mae": 20.060979604196728,
+      "energy_rmse": 4.026556300406967,
+      "force_rmse": 27.38279344770835,
+      "cosine": 0.01643632104953735
+    },
+    "zero_force_mae": 20.06629211537139,
+    "delta": {
+      "energy_mae": 0.00014011502382338392,
+      "force_mae": -4.569713496493932e-09,
+      "energy_rmse": 0.00015441915181835242,
+      "force_rmse": -8.143921093051176e-09,
+      "cosine": 1.9323143744809368e-09
+    }
+  },
+  {
+    "molecule": "ethanol",
+    "seed": 4,
+    "variant": "edge",
+    "raw_float64_target_scores": {
+      "energy_mae": 2.554037246812193,
+      "force_mae": 13.614045583713205,
+      "energy_rmse": 3.1974302039348306,
+      "force_rmse": 20.297357906580316,
+      "cosine": 0.8883887453739681
+    },
+    "zero_force_mae": 20.06629211537139,
+    "delta": {
+      "energy_mae": -0.00011119068780685026,
+      "force_mae": 2.926611841758131e-09,
+      "energy_rmse": -1.89880695113942e-05,
+      "force_rmse": -6.8838303945994994e-09,
+      "cosine": -3.9116943018058237e-10
+    }
+  },
+  {
+    "molecule": "ethanol",
+    "seed": 4,
+    "variant": "full",
+    "raw_float64_target_scores": {
+      "energy_mae": 2.964246074602881,
+      "force_mae": 19.92789101029027,
+      "energy_rmse": 3.826457773282219,
+      "force_rmse": 27.14945789784732,
+      "cosine": 0.13203435298360483
+    },
+    "zero_force_mae": 20.06629211537139,
+    "delta": {
+      "energy_mae": 7.41996028810199e-05,
+      "force_mae": -9.059689887180866e-09,
+      "energy_rmse": 0.00015525748673983486,
+      "force_rmse": -1.44895153653124e-08,
+      "cosine": 2.5278379389703787e-09
+    }
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 1,
+    "variant": "l1",
+    "raw_float64_target_scores": {
+      "energy_mae": 6.5172914467735685,
+      "force_mae": 21.878045416192805,
+      "energy_rmse": 8.246203525038009,
+      "force_rmse": 29.451249895409823,
+      "cosine": 0.013564040085769552
+    },
+    "zero_force_mae": 21.880467897495713,
+    "delta": {
+      "energy_mae": -0.0008960532264312704,
+      "force_mae": -1.4887149291098467e-09,
+      "energy_rmse": -4.43196259514167e-05,
+      "force_rmse": 4.664748587401846e-10,
+      "cosine": 3.5647256587528764e-09
+    }
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 1,
+    "variant": "edge",
+    "raw_float64_target_scores": {
+      "energy_mae": 4.900361595975468,
+      "force_mae": 20.409648910403604,
+      "energy_rmse": 6.202047382719212,
+      "force_rmse": 27.751099060562215,
+      "cosine": 0.37902670415351014
+    },
+    "zero_force_mae": 21.880467897495713,
+    "delta": {
+      "energy_mae": 0.0016740959754679707,
+      "force_mae": -4.5202384058029565e-09,
+      "energy_rmse": 0.0019501997611097721,
+      "force_rmse": -9.113872323496253e-09,
+      "cosine": 2.4456680569606704e-09
+    }
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 1,
+    "variant": "full",
+    "raw_float64_target_scores": {
+      "energy_mae": 6.475515333728283,
+      "force_mae": 21.79187817603502,
+      "energy_rmse": 8.201466724568519,
+      "force_rmse": 29.322603498961836,
+      "cosine": 0.0783527226871828
+    },
+    "zero_force_mae": 21.880467897495713,
+    "delta": {
+      "energy_mae": 0.0009840837282828474,
+      "force_mae": -6.0116036593171884e-09,
+      "energy_rmse": 0.0015553897772999647,
+      "force_rmse": -9.128996225626906e-09,
+      "cosine": 4.019725233228577e-09
+    }
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 2,
+    "variant": "l1",
+    "raw_float64_target_scores": {
+      "energy_mae": 10.471522740962566,
+      "force_mae": 22.09079035885413,
+      "energy_rmse": 11.980709153495065,
+      "force_rmse": 29.648321267639325,
+      "cosine": 0.01311809015124992
+    },
+    "zero_force_mae": 21.880467897495713,
+    "delta": {
+      "energy_mae": 0.0004914909625668429,
+      "force_mae": -8.720501654124746e-09,
+      "energy_rmse": 2.7641486346041688e-05,
+      "force_rmse": -2.2115376197007208e-08,
+      "cosine": 4.165996297933461e-10
+    }
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 2,
+    "variant": "edge",
+    "raw_float64_target_scores": {
+      "energy_mae": 5.157653766297968,
+      "force_mae": 21.233474276661642,
+      "energy_rmse": 6.435201706461467,
+      "force_rmse": 28.448169669059677,
+      "cosine": 0.22575909857625673
+    },
+    "zero_force_mae": 21.880467897495713,
+    "delta": {
+      "energy_mae": 0.0002787662979679695,
+      "force_mae": -2.7557298665215058e-09,
+      "energy_rmse": 0.0007007363492546048,
+      "force_rmse": 5.297238203638699e-10,
+      "cosine": -3.6371297362780552e-09
+    }
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 2,
+    "variant": "full",
+    "raw_float64_target_scores": {
+      "energy_mae": 5.223095247720252,
+      "force_mae": 21.771263249742354,
+      "energy_rmse": 6.541876631986755,
+      "force_rmse": 29.313191567289447,
+      "cosine": 0.08817913581546041
+    },
+    "zero_force_mae": 21.880467897495713,
+    "delta": {
+      "energy_mae": -0.0003110022797478962,
+      "force_mae": 1.9477219836971926e-09,
+      "energy_rmse": 0.00021783587949375516,
+      "force_rmse": -1.4587477892291645e-09,
+      "cosine": -1.1092608775964408e-09
+    }
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 3,
+    "variant": "l1",
+    "raw_float64_target_scores": {
+      "energy_mae": 5.503689768947661,
+      "force_mae": 21.880257834992364,
+      "energy_rmse": 6.8721987325606975,
+      "force_rmse": 29.44817539266206,
+      "cosine": 0.012603218875528769
+    },
+    "zero_force_mae": 21.880467897495713,
+    "delta": {
+      "energy_mae": -2.8981052339283053e-05,
+      "force_mae": 9.069449191656531e-09,
+      "energy_rmse": -0.0006029756448073798,
+      "force_rmse": 2.7962343551735103e-09,
+      "cosine": -9.317295719679652e-09
+    }
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 3,
+    "variant": "edge",
+    "raw_float64_target_scores": {
+      "energy_mae": 5.616254192147404,
+      "force_mae": 21.25053651367012,
+      "energy_rmse": 6.9845498135879165,
+      "force_rmse": 28.48992362154241,
+      "cosine": 0.2352242984812661
+    },
+    "zero_force_mae": 21.880467897495713,
+    "delta": {
+      "energy_mae": -0.0021208078525960516,
+      "force_mae": 9.501501807562818e-09,
+      "energy_rmse": -0.0012809910658866386,
+      "force_rmse": -1.3858425518264994e-10,
+      "cosine": 1.3239359608618884e-10
+    }
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 3,
+    "variant": "full",
+    "raw_float64_target_scores": {
+      "energy_mae": 4.7615869886201105,
+      "force_mae": 21.31939333967266,
+      "energy_rmse": 5.990374799509237,
+      "force_rmse": 28.709266792667716,
+      "cosine": 0.2669665267371667
+    },
+    "zero_force_mae": 21.880467897495713,
+    "delta": {
+      "energy_mae": -0.0010067613798891983,
+      "force_mae": 2.791940190149944e-08,
+      "energy_rmse": 0.0004963738074676982,
+      "force_rmse": 3.244590374151812e-08,
+      "cosine": -1.7427225218469289e-09
+    }
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 4,
+    "variant": "l1",
+    "raw_float64_target_scores": {
+      "energy_mae": 12.764609238808392,
+      "force_mae": 21.880044519185834,
+      "energy_rmse": 14.11107348861982,
+      "force_rmse": 29.445848308498384,
+      "cosine": 0.01428769724922806
+    },
+    "zero_force_mae": 21.880467897495713,
+    "delta": {
+      "energy_mae": 0.0011092388083913107,
+      "force_mae": 1.4810513704333061e-08,
+      "energy_rmse": 0.001273453493524812,
+      "force_rmse": 1.7139619501449488e-08,
+      "cosine": -4.684254529402354e-09
+    }
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 4,
+    "variant": "edge",
+    "raw_float64_target_scores": {
+      "energy_mae": 7.745862852456281,
+      "force_mae": 21.83955831654815,
+      "energy_rmse": 9.149553814334785,
+      "force_rmse": 29.360447021487506,
+      "cosine": 0.05319400572001836
+    },
+    "zero_force_mae": 21.880467897495713,
+    "delta": {
+      "energy_mae": -0.0007308975437183562,
+      "force_mae": 5.133102831678116e-10,
+      "energy_rmse": -0.00033620165379488753,
+      "force_rmse": -5.89754023394562e-10,
+      "cosine": -6.957901615978201e-11
+    }
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 4,
+    "variant": "full",
+    "raw_float64_target_scores": {
+      "energy_mae": 5.3632880327408206,
+      "force_mae": 18.44416392237356,
+      "energy_rmse": 6.660357479893402,
+      "force_rmse": 25.330900582268715,
+      "cosine": 0.5483055908651667
+    },
+    "zero_force_mae": 21.880467897495713,
+    "delta": {
+      "energy_mae": -0.00014946725917930337,
+      "force_mae": 5.7671755371302424e-08,
+      "energy_rmse": -0.0003844023502725946,
+      "force_rmse": 5.363915178691059e-08,
+      "cosine": -6.5179269759241265e-09
+    }
+  }
+]

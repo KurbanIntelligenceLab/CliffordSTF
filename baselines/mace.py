@@ -5,8 +5,7 @@ with a PyG ``Data`` object. ``mace`` and ``e3nn`` are imported lazily
 inside the constructor so this module is safe to import without the
 ``cliffordstf[baselines]`` extra installed.
 
-All four variants (``mace_l1``, ``mace_l2``, ``mace_l3``,
-``mace_l2_10m``) share a single ``_build_mace`` factory; they differ
+All three variants (``mace_l1``, ``mace_l2``, ``mace_l3``) share a single ``_build_mace`` factory; they differ
 only by ``max_ell`` / ``hidden_irreps`` in the packaged YAMLs.
 """
 
@@ -145,8 +144,4 @@ def build_mace_l2(cfg: DictConfig) -> MACEDataWrapper:
 
 
 def build_mace_l3(cfg: DictConfig) -> MACEDataWrapper:
-    return _build_mace(cfg)
-
-
-def build_mace_l2_10m(cfg: DictConfig) -> MACEDataWrapper:
     return _build_mace(cfg)

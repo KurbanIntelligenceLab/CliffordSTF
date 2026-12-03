@@ -1,0 +1,34 @@
+[
+  {
+    "molecule": "ethanol",
+    "set": "matched",
+    "records": 8,
+    "test_frames": 1000,
+    "ids_sha256": "e87be13c6552cf46c6492fe89674561cb07e2e598bc754adc40884be7ebe50e2",
+    "maximum_metric_discrepancy": 6.402656183013278e-13
+  },
+  {
+    "molecule": "ethanol",
+    "set": "confirmation",
+    "records": 8,
+    "test_frames": 1000,
+    "ids_sha256": "bea272c2491a27011ec394836b57d67c8f54780c795454b391a0916ec13e11ef",
+    "maximum_metric_discrepancy": 9.457989946781709e-13
+  },
+  {
+    "molecule": "aspirin",
+    "set": "matched",
+    "records": 8,
+    "test_frames": 1000,
+    "ids_sha256": "e87be13c6552cf46c6492fe89674561cb07e2e598bc754adc40884be7ebe50e2",
+    "maximum_metric_discrepancy": 1.106004177131581e-12
+  },
+  {
+    "molecule": "aspirin",
+    "set": "confirmation",
+    "records": 8,
+    "test_frames": 1000,
+    "ids_sha256": "bea272c2491a27011ec394836b57d67c8f54780c795454b391a0916ec13e11ef",
+    "maximum_metric_discrepancy": 9.312550730555813e-13
+  }
+]

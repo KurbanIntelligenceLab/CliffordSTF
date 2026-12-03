@@ -13,16 +13,11 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING
 
 from cliffordstf.data.md17 import build_md17_loaders
-from cliffordstf.data.molecule3d import build_molecule3d_loaders
 from cliffordstf.data.oc20 import (
     build_oc20_is2re_loaders,
-    build_oc20_s2ef_c2_loaders,
-    build_oc20_s2ef_co2rr_loaders,
     build_oc20_s2ef_loaders,
-    build_oc20_s2ef_nrr_loaders,
 )
 from cliffordstf.data.oc22 import build_oc22_is2re_loaders, build_oc22_s2ef_loaders
-from cliffordstf.data.qm9 import build_qm9_loaders
 from cliffordstf.domain import DatasetFactory
 
 if TYPE_CHECKING:
@@ -46,18 +41,13 @@ class LoaderSet:
 AVAILABLE_DATASETS: Mapping[str, DatasetFactory] = MappingProxyType(
     {
         "md17": build_md17_loaders,
-        "qm9": build_qm9_loaders,
         "oc20_s2ef": build_oc20_s2ef_loaders,
         "oc20_is2re": build_oc20_is2re_loaders,
-        "oc20_s2ef_co2rr": build_oc20_s2ef_co2rr_loaders,
-        "oc20_s2ef_nrr": build_oc20_s2ef_nrr_loaders,
-        "oc20_s2ef_c2": build_oc20_s2ef_c2_loaders,
         "oc22_s2ef": build_oc22_s2ef_loaders,
         "oc22_is2re": build_oc22_is2re_loaders,
-        "molecule3d": build_molecule3d_loaders,
     }
 )
-"""Built-in cliffordstf datasets (10 entries; full coverage of source registry)."""
+"""Dataset tasks used in the manuscript: rMD17 and OC20/OC22 S2EF and IS2RE."""
 
 
 def build_dataloaders(

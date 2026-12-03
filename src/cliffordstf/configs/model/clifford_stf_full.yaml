@@ -1,6 +1,5 @@
 # CliffordSTF-Full ~1.06M config
 # STF₂+STF₃ (20D) + Hodge dual forces + learned adaptive routing + cross-track
-# Best force cosine among all STF ablation variants (+20.5% vs baseline)
 model:
   name: clifford_stf_full
   interface: data_wrapper
@@ -20,6 +19,8 @@ model:
   # Disabled based on ablation
   use_self_interaction: false
   use_gp_readout: false
-  # torch.compile blocked by torch_scatter FX-trace incompat + dynamic shapes
-  # (retry when PyTorch/torch_scatter ships opaque custom-op registration)
+  # Opt in to compiled many-body blocks for direct-force training.
   use_compile: false
+  compile_mode: stf_blocks
+  norm_eps: 1.0e-8
+  energy_readout_divisor: 1.0

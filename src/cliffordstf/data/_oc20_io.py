@@ -248,6 +248,9 @@ def _from_pyg_data(obj: Data) -> Data:
         data.z = data.pos.new_zeros(data.natoms, dtype=torch.long)
     if not hasattr(data, "y") or data.y is None:
         data.y = data.pos.new_zeros(1)
+    if getattr(data, "cell", None) is not None:
+        mask = raw.get("pbc")
+        data.pbc = torch.as_tensor([True, True, False] if mask is None else mask, dtype=torch.bool).reshape(1, 3)
     return data
 
 
@@ -276,6 +279,9 @@ def _from_atomic_data(obj: Any) -> Data:  # noqa: ANN401 - duck-typed FairChem A
         data.sid = sid[0]
     else:
         data.sid = -1
+    if getattr(data, "cell", None) is not None:
+        mask = getattr(obj, "pbc", None)
+        data.pbc = torch.as_tensor([True, True, False] if mask is None else mask, dtype=torch.bool).reshape(1, 3)
     return data
 
 
@@ -301,6 +307,9 @@ def _from_dict(raw: dict[str, Any]) -> Data:
     data.natoms = data.pos.size(0)
     data.sid = raw.get("sid", -1)
     data.fid = raw.get("fid", -1)
+    if getattr(data, "cell", None) is not None:
+        mask = raw.get("pbc")
+        data.pbc = torch.as_tensor([True, True, False] if mask is None else mask, dtype=torch.bool).reshape(1, 3)
     return data
 
 

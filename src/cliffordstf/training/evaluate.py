@@ -13,7 +13,7 @@ Scalar returns one metric:
     ``energy_mae``: per-structure absolute error on the scalar target.
 
 When ``runtime_stats`` contains a ``"std"`` (and optional ``"mean"``), the
-reported ``energy_mae`` is multiplied by ``std`` so that QM9 / Molecule3D
+reported ``energy_mae`` is multiplied by ``std`` so that scalar
 metrics are in the dataset's native (physical) units.
 """
 

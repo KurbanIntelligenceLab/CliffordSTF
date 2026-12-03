@@ -17,6 +17,7 @@ Memory layout (Cl(3,0) default): [s, e1, e2, e3, e12, e13, e23, e123]
 from __future__ import annotations
 
 from collections.abc import Callable
+from functools import cache
 
 import torch
 import torch.nn as nn
@@ -39,16 +40,10 @@ ALL_GRADES: tuple[int, ...] = (0, 1, 2, 3)
 S, E1, E2, E3, E12, E13, E23, E123 = range(8)
 
 
-# Cached default algebra for backward-compat callers that don't pass one.
-# Lazily constructed to avoid any import-time ordering issues.
-_DEFAULT_ALGEBRA: GeometricAlgebra | None = None
-
-
+@cache
 def _get_default_algebra() -> GeometricAlgebra:
-    global _DEFAULT_ALGEBRA
-    if _DEFAULT_ALGEBRA is None:
-        _DEFAULT_ALGEBRA = GeometricAlgebra((3, 0))
-    return _DEFAULT_ALGEBRA
+    """Read-only layout for tensor construction helpers. Never attach to an nn.Module."""
+    return GeometricAlgebra((3, 0))
 
 
 # ============================================================
@@ -132,7 +127,7 @@ class CliffordAlgebra(nn.Module):
     def __init__(self, algebra: GeometricAlgebra | None = None) -> None:
         super().__init__()
         if algebra is None:
-            algebra = _get_default_algebra()
+            algebra = GeometricAlgebra((3, 0))
         self.algebra = algebra
         self.dim = algebra.dim
         self._is_cl30 = algebra.signature == (3, 0)
@@ -271,7 +266,7 @@ class CliffordLinear(nn.Module):
     ) -> None:
         super().__init__()
         if algebra is None:
-            algebra = _get_default_algebra()
+            algebra = GeometricAlgebra((3, 0))
         self.c_in = c_in
         self.c_out = c_out
         self.algebra = algebra
@@ -294,18 +289,21 @@ class CliffordLinear(nn.Module):
         self._top_grade = top_grade
 
     def forward(self, mv: torch.Tensor) -> torch.Tensor:
-        out = mv.new_zeros(*mv.shape[:-2], self.c_out, self.algebra.dim)
-        for g in self.active:
-            s, e = self.algebra.grade_ranges[g]
-            w = getattr(self, f"w{g}")
-            out[..., s:e] = torch.einsum("oc,...cd->...od", w, mv[..., s:e])
-        if self.has_b0:
-            s0, e0 = self.algebra.grade_ranges[0]
-            out[..., s0:e0] = out[..., s0:e0] + self.b0
-        if self.has_b_top:
-            st, et = self.algebra.grade_ranges[self._top_grade]
-            out[..., st:et] = out[..., st:et] + self.b_top
-        return out
+        parts = []
+        for grade, (start, end) in self.algebra.grade_ranges.items():
+            if grade in self.active:
+                weight = getattr(self, f"w{grade}")
+                part = torch.einsum("oc,...cd->...od", weight, mv[..., start:end])
+                # Preserve the input dtype, including under autocast.
+                part = part.to(mv.dtype)
+                if grade == 0 and self.has_b0:
+                    part = part + self.b0
+                elif grade == self._top_grade and self.has_b_top:
+                    part = part + self.b_top
+            else:
+                part = mv.new_zeros(*mv.shape[:-2], self.c_out, end - start)
+            parts.append(part.to(mv.dtype))
+        return torch.cat(parts, dim=-1)
 
 
 class CliffordNorm(nn.Module):
@@ -320,7 +318,7 @@ class CliffordNorm(nn.Module):
     ) -> None:
         super().__init__()
         if algebra is None:
-            algebra = _get_default_algebra()
+            algebra = GeometricAlgebra((3, 0))
         self.eps = eps
         self.algebra = algebra
         if active_grades is None:
@@ -364,7 +362,7 @@ class CliffordGateActivation(nn.Module):
     ) -> None:
         super().__init__()
         if algebra is None:
-            algebra = _get_default_algebra()
+            algebra = GeometricAlgebra((3, 0))
         self.algebra = algebra
         if active_grades is None:
             active_grades = tuple(range(algebra.max_grade + 1))

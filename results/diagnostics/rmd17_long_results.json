@@ -1,0 +1,1676 @@
+{
+  "ethanol/42/original": {
+    "penalty": 0.0001,
+    "raw_val": [
+      1.6268664093754523,
+      6.724379586536013
+    ],
+    "refit_val": [
+      1.0419389571654847,
+      6.724379586536013
+    ],
+    "raw_test": [
+      1.6922965115181228,
+      6.607829996883097
+    ],
+    "refit_test": [
+      1.074955836312796,
+      6.607829996883097
+    ],
+    "max_force_delta": 0.0,
+    "molecule": "ethanol",
+    "seed": 42,
+    "recipe": "original",
+    "atoms": 9,
+    "steps": 560,
+    "clipped": 531,
+    "tail_clipped": 84,
+    "max_grad": 341.3100280761719,
+    "median_grad": 39.70443153381348,
+    "feature_scale_floor": 0.009000000000000001,
+    "refit_version": 2
+  },
+  "ethanol/42/atoms": {
+    "penalty": 0.0001,
+    "raw_val": [
+      1.373364477678365,
+      6.50037605317081
+    ],
+    "refit_val": [
+      0.9746573344688159,
+      6.50037605317081
+    ],
+    "raw_test": [
+      1.6201872160639823,
+      6.581689388290177
+    ],
+    "refit_test": [
+      1.0570852265120152,
+      6.581689388290177
+    ],
+    "max_force_delta": 0.0,
+    "molecule": "ethanol",
+    "seed": 42,
+    "recipe": "atoms",
+    "atoms": 9,
+    "steps": 560,
+    "clipped": 188,
+    "tail_clipped": 80,
+    "max_grad": 70.19761657714844,
+    "median_grad": 6.639591217041016,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "ethanol/42/stage2": {
+    "penalty": 0.0001,
+    "raw_val": [
+      1.5842872839733673,
+      6.527597165856275
+    ],
+    "refit_val": [
+      0.9595820550647431,
+      6.527597165856275
+    ],
+    "raw_test": [
+      1.8103044290888022,
+      6.618383984835069
+    ],
+    "refit_test": [
+      1.0803455652716991,
+      6.618383984835069
+    ],
+    "max_force_delta": 0.0,
+    "molecule": "ethanol",
+    "seed": 42,
+    "recipe": "stage2",
+    "atoms": 9,
+    "steps": 560,
+    "clipped": 192,
+    "tail_clipped": 84,
+    "max_grad": 185.07562255859375,
+    "median_grad": 6.652944803237915,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "ethanol/43/original": {
+    "penalty": 0.0001,
+    "raw_val": [
+      2.3395957006709978,
+      6.084999138551221
+    ],
+    "refit_val": [
+      1.003274447095123,
+      6.084999138551221
+    ],
+    "raw_test": [
+      2.266817996348692,
+      6.071780873518461
+    ],
+    "refit_test": [
+      1.061713873960855,
+      6.071780873518461
+    ],
+    "max_force_delta": 0.0,
+    "molecule": "ethanol",
+    "seed": 43,
+    "recipe": "original",
+    "atoms": 9,
+    "steps": 560,
+    "clipped": 529,
+    "tail_clipped": 83,
+    "max_grad": 224.9053497314453,
+    "median_grad": 39.84266662597656,
+    "feature_scale_floor": 0.009000000000000001,
+    "refit_version": 2
+  },
+  "ethanol/43/atoms": {
+    "penalty": 0.0001,
+    "raw_val": [
+      1.7675388421640719,
+      5.605229905801394
+    ],
+    "refit_val": [
+      1.1515233494905033,
+      5.605229905801394
+    ],
+    "raw_test": [
+      1.867989771574571,
+      5.6519809226831255
+    ],
+    "refit_test": [
+      1.1146430229008786,
+      5.6519809226831255
+    ],
+    "max_force_delta": 0.0,
+    "molecule": "ethanol",
+    "seed": 43,
+    "recipe": "atoms",
+    "atoms": 9,
+    "steps": 560,
+    "clipped": 251,
+    "tail_clipped": 78,
+    "max_grad": 99.73668670654297,
+    "median_grad": 8.417176246643066,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "ethanol/43/stage2": {
+    "penalty": 0.0001,
+    "raw_val": [
+      1.4202290785252671,
+      7.594810315439972
+    ],
+    "refit_val": [
+      1.1202042151879823,
+      7.594810315439972
+    ],
+    "raw_test": [
+      1.597025266518358,
+      7.640624853946417
+    ],
+    "refit_test": [
+      1.0869932796400974,
+      7.640624853946417
+    ],
+    "max_force_delta": 0.0,
+    "molecule": "ethanol",
+    "seed": 43,
+    "recipe": "stage2",
+    "atoms": 9,
+    "steps": 560,
+    "clipped": 257,
+    "tail_clipped": 84,
+    "max_grad": 118.12008666992188,
+    "median_grad": 8.836623668670654,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "toluene/42/original": {
+    "penalty": 0.0001,
+    "raw_val": [
+      6.970483552585847,
+      7.022765227271677
+    ],
+    "refit_val": [
+      1.191700183325338,
+      7.022765227271677
+    ],
+    "raw_test": [
+      6.748742822901534,
+      7.0206180470328
+    ],
+    "refit_test": [
+      1.0767336506645506,
+      7.0206180470328
+    ],
+    "max_force_delta": 0.0,
+    "molecule": "toluene",
+    "seed": 42,
+    "recipe": "original",
+    "atoms": 15,
+    "steps": 560,
+    "clipped": 546,
+    "tail_clipped": 83,
+    "max_grad": 789.9301147460938,
+    "median_grad": 79.2442741394043,
+    "feature_scale_floor": 0.015,
+    "refit_version": 2
+  },
+  "toluene/42/atoms": {
+    "molecule": "toluene",
+    "seed": 42,
+    "recipe": "atoms",
+    "atoms": 15,
+    "steps": 560,
+    "clipped": 274,
+    "tail_clipped": 79,
+    "max_grad": 300.6234130859375,
+    "median_grad": 9.473876476287842,
+    "penalty": 0.0001,
+    "raw_val": [
+      5.62060292424394,
+      5.231463080726613
+    ],
+    "refit_val": [
+      1.1074271191046137,
+      5.231463080726613
+    ],
+    "raw_test": [
+      5.3735887281692385,
+      5.219566030443301
+    ],
+    "refit_test": [
+      1.0850359772434217,
+      5.219566030443301
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "toluene/42/stage2": {
+    "molecule": "toluene",
+    "seed": 42,
+    "recipe": "stage2",
+    "atoms": 15,
+    "steps": 560,
+    "clipped": 279,
+    "tail_clipped": 84,
+    "max_grad": 514.6754150390625,
+    "median_grad": 9.843711376190186,
+    "penalty": 0.0001,
+    "raw_val": [
+      6.193880143537626,
+      5.30343102299138
+    ],
+    "refit_val": [
+      1.115456063591182,
+      5.30343102299138
+    ],
+    "raw_test": [
+      5.916354412121052,
+      5.331055967136224
+    ],
+    "refit_test": [
+      1.0722777669971038,
+      5.331055967136224
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "toluene/43/atoms": {
+    "molecule": "toluene",
+    "seed": 43,
+    "recipe": "atoms",
+    "atoms": 15,
+    "steps": 560,
+    "clipped": 312,
+    "tail_clipped": 83,
+    "max_grad": 425.85003662109375,
+    "median_grad": 12.951866149902344,
+    "penalty": 0.0001,
+    "raw_val": [
+      4.302899529249089,
+      7.68686252844209
+    ],
+    "refit_val": [
+      1.2587278897781289,
+      7.68686252844209
+    ],
+    "raw_test": [
+      3.897326610644882,
+      7.6728982290639145
+    ],
+    "refit_test": [
+      1.05764159450149,
+      7.6728982290639145
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "toluene/43/original": {
+    "molecule": "toluene",
+    "seed": 43,
+    "recipe": "original",
+    "atoms": 15,
+    "steps": 560,
+    "clipped": 542,
+    "tail_clipped": 81,
+    "max_grad": 482.67822265625,
+    "median_grad": 79.83846282958984,
+    "penalty": 0.0001,
+    "raw_val": [
+      3.453400505906302,
+      7.4259491467858485
+    ],
+    "refit_val": [
+      1.1315087344305539,
+      7.4259491467858485
+    ],
+    "raw_test": [
+      3.547191451092772,
+      7.448851596863
+    ],
+    "refit_test": [
+      1.1536155814474114,
+      7.448851596863
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.015,
+    "refit_version": 2
+  },
+  "toluene/43/stage2": {
+    "molecule": "toluene",
+    "seed": 43,
+    "recipe": "stage2",
+    "atoms": 15,
+    "steps": 560,
+    "clipped": 313,
+    "tail_clipped": 84,
+    "max_grad": 411.93359375,
+    "median_grad": 13.124801635742188,
+    "penalty": 0.0001,
+    "raw_val": [
+      5.4203553815602845,
+      6.1424423400222965
+    ],
+    "refit_val": [
+      1.231684715374513,
+      6.1424423400222965
+    ],
+    "raw_test": [
+      5.143347994703447,
+      6.123520506431039
+    ],
+    "refit_test": [
+      1.035716445244816,
+      6.123520506431039
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "uracil/42/original": {
+    "molecule": "uracil",
+    "seed": 42,
+    "recipe": "original",
+    "atoms": 12,
+    "steps": 560,
+    "clipped": 526,
+    "tail_clipped": 83,
+    "max_grad": 574.8844604492188,
+    "median_grad": 55.31892776489258,
+    "penalty": 0.0001,
+    "raw_val": [
+      2.1313857548693704,
+      7.633624879802996
+    ],
+    "refit_val": [
+      1.2095603338866567,
+      7.633624879802996
+    ],
+    "raw_test": [
+      2.09906342414007,
+      7.701503805828621
+    ],
+    "refit_test": [
+      1.178535578225194,
+      7.701503805828621
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.012,
+    "refit_version": 2
+  },
+  "uracil/42/atoms": {
+    "molecule": "uracil",
+    "seed": 42,
+    "recipe": "atoms",
+    "atoms": 12,
+    "steps": 560,
+    "clipped": 205,
+    "tail_clipped": 83,
+    "max_grad": 240.36656188964844,
+    "median_grad": 5.8318352699279785,
+    "penalty": 0.0001,
+    "raw_val": [
+      4.149660645187623,
+      5.995220556062572
+    ],
+    "refit_val": [
+      1.2473675512310365,
+      5.995220556062572
+    ],
+    "raw_test": [
+      4.107226367518365,
+      5.940562973849448
+    ],
+    "refit_test": [
+      1.3040878873809447,
+      5.940562973849448
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "uracil/42/stage2": {
+    "molecule": "uracil",
+    "seed": 42,
+    "recipe": "stage2",
+    "atoms": 12,
+    "steps": 560,
+    "clipped": 206,
+    "tail_clipped": 84,
+    "max_grad": 468.3188781738281,
+    "median_grad": 5.8318352699279785,
+    "penalty": 0.0001,
+    "raw_val": [
+      6.574804072788993,
+      6.003719387446151
+    ],
+    "refit_val": [
+      1.2004660188633807,
+      6.003719387446151
+    ],
+    "raw_test": [
+      6.726791462552171,
+      5.984640873929076
+    ],
+    "refit_test": [
+      1.263742687775732,
+      5.984640873929076
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "uracil/43/original": {
+    "molecule": "uracil",
+    "seed": 43,
+    "recipe": "original",
+    "atoms": 12,
+    "steps": 560,
+    "clipped": 531,
+    "tail_clipped": 84,
+    "max_grad": 371.811767578125,
+    "median_grad": 62.57210350036621,
+    "penalty": 0.0001,
+    "raw_val": [
+      1.7797889537057472,
+      8.659146867521812
+    ],
+    "refit_val": [
+      1.2457188156965913,
+      8.659146867521812
+    ],
+    "raw_test": [
+      1.6734734165487453,
+      8.661054485624655
+    ],
+    "refit_test": [
+      1.26292573179893,
+      8.661054485624655
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.012,
+    "refit_version": 2
+  },
+  "uracil/43/atoms": {
+    "molecule": "uracil",
+    "seed": 43,
+    "recipe": "atoms",
+    "atoms": 12,
+    "steps": 560,
+    "clipped": 290,
+    "tail_clipped": 84,
+    "max_grad": 255.43011474609375,
+    "median_grad": 10.578694343566895,
+    "penalty": 0.0001,
+    "raw_val": [
+      2.9556009321822785,
+      6.3035509218441454
+    ],
+    "refit_val": [
+      1.218020094196845,
+      6.3035509218441454
+    ],
+    "raw_test": [
+      2.9920680263017516,
+      6.254349173304767
+    ],
+    "refit_test": [
+      1.2738480949301447,
+      6.254349173304767
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "uracil/43/stage2": {
+    "molecule": "uracil",
+    "seed": 43,
+    "recipe": "stage2",
+    "atoms": 12,
+    "steps": 560,
+    "clipped": 290,
+    "tail_clipped": 84,
+    "max_grad": 416.7373046875,
+    "median_grad": 10.578694343566895,
+    "penalty": 0.0001,
+    "raw_val": [
+      2.677082413523067,
+      8.917131130886455
+    ],
+    "refit_val": [
+      1.2272051044712953,
+      8.917131130886455
+    ],
+    "raw_test": [
+      2.7371150108322126,
+      8.868086903990298
+    ],
+    "refit_test": [
+      1.2821198128763172,
+      8.868086903990298
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "benzene/42/atoms": {
+    "molecule": "benzene",
+    "seed": 42,
+    "recipe": "atoms",
+    "atoms": 12,
+    "steps": 560,
+    "clipped": 355,
+    "tail_clipped": 80,
+    "max_grad": 705.0942993164062,
+    "median_grad": 18.498366355895996,
+    "penalty": 0.0001,
+    "raw_val": [
+      3.518795662565708,
+      3.877628701071363
+    ],
+    "refit_val": [
+      0.27792717927263766,
+      3.877628701071363
+    ],
+    "raw_test": [
+      3.413213272537746,
+      3.771206750734197
+    ],
+    "refit_test": [
+      0.2382439378068284,
+      3.771206750734197
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "benzene/42/original": {
+    "molecule": "benzene",
+    "seed": 42,
+    "recipe": "original",
+    "atoms": 12,
+    "steps": 560,
+    "clipped": 540,
+    "tail_clipped": 83,
+    "max_grad": 439.11907958984375,
+    "median_grad": 63.847984313964844,
+    "penalty": 0.0001,
+    "raw_val": [
+      1.9168353636714528,
+      4.288360522079243
+    ],
+    "refit_val": [
+      0.19494451517016387,
+      4.288360522079243
+    ],
+    "raw_test": [
+      1.8299754607480736,
+      4.122837075494135
+    ],
+    "refit_test": [
+      0.20731780684911882,
+      4.122837075494135
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.012,
+    "refit_version": 2
+  },
+  "benzene/42/stage2": {
+    "molecule": "benzene",
+    "seed": 42,
+    "recipe": "stage2",
+    "atoms": 12,
+    "steps": 560,
+    "clipped": 359,
+    "tail_clipped": 84,
+    "max_grad": 705.0942993164062,
+    "median_grad": 20.50592613220215,
+    "penalty": 0.0001,
+    "raw_val": [
+      3.222201934298937,
+      3.1054629705345995
+    ],
+    "refit_val": [
+      0.27770613439020053,
+      3.1054629705345995
+    ],
+    "raw_test": [
+      3.153966159402387,
+      2.9650594503406857
+    ],
+    "refit_test": [
+      0.2468007856915051,
+      2.9650594503406857
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "benzene/43/atoms": {
+    "molecule": "benzene",
+    "seed": 43,
+    "recipe": "atoms",
+    "atoms": 12,
+    "steps": 560,
+    "clipped": 394,
+    "tail_clipped": 82,
+    "max_grad": 449.450927734375,
+    "median_grad": 25.21091079711914,
+    "penalty": 0.0001,
+    "raw_val": [
+      1.2018945699976484,
+      3.3510838389771656
+    ],
+    "refit_val": [
+      0.2559491933125173,
+      3.3510838389771656
+    ],
+    "raw_test": [
+      1.1840716449930824,
+      3.2392589609261035
+    ],
+    "refit_test": [
+      0.2400727261940574,
+      3.2392589609261035
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "benzene/43/original": {
+    "molecule": "benzene",
+    "seed": 43,
+    "recipe": "original",
+    "atoms": 12,
+    "steps": 560,
+    "clipped": 541,
+    "tail_clipped": 83,
+    "max_grad": 463.3570861816406,
+    "median_grad": 62.66737937927246,
+    "penalty": 0.0001,
+    "raw_val": [
+      1.3104632271715673,
+      4.062323508423212
+    ],
+    "refit_val": [
+      0.23777145927806487,
+      4.062323508423212
+    ],
+    "raw_test": [
+      1.399775097926181,
+      3.9494928241664176
+    ],
+    "refit_test": [
+      0.2180990629061057,
+      3.9494928241664176
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.012,
+    "refit_version": 2
+  },
+  "benzene/43/stage2": {
+    "molecule": "benzene",
+    "seed": 43,
+    "recipe": "stage2",
+    "atoms": 12,
+    "steps": 560,
+    "clipped": 396,
+    "tail_clipped": 84,
+    "max_grad": 449.450927734375,
+    "median_grad": 26.52079963684082,
+    "penalty": 0.0001,
+    "raw_val": [
+      1.810406131581658,
+      3.2864208138940683
+    ],
+    "refit_val": [
+      0.24174700902358381,
+      3.2864208138940683
+    ],
+    "raw_test": [
+      1.789180448059824,
+      3.1279183807585618
+    ],
+    "refit_test": [
+      0.23371142197549943,
+      3.1279183807585618
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "malonaldehyde/42/atoms": {
+    "molecule": "malonaldehyde",
+    "seed": 42,
+    "recipe": "atoms",
+    "atoms": 9,
+    "steps": 560,
+    "clipped": 157,
+    "tail_clipped": 81,
+    "max_grad": 156.68540954589844,
+    "median_grad": 5.215811252593994,
+    "penalty": 0.0001,
+    "raw_val": [
+      2.041235060338522,
+      6.541412665073816
+    ],
+    "refit_val": [
+      1.1480155025251406,
+      6.541412665073816
+    ],
+    "raw_test": [
+      2.0640263110304886,
+      6.556199063035761
+    ],
+    "refit_test": [
+      1.3383391694883926,
+      6.556199063035761
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "malonaldehyde/42/original": {
+    "molecule": "malonaldehyde",
+    "seed": 42,
+    "recipe": "original",
+    "atoms": 9,
+    "steps": 560,
+    "clipped": 523,
+    "tail_clipped": 84,
+    "max_grad": 287.249267578125,
+    "median_grad": 30.827810287475586,
+    "penalty": 0.0001,
+    "raw_val": [
+      1.736792290391577,
+      7.223650561217417
+    ],
+    "refit_val": [
+      1.2807469553029023,
+      7.223650561217417
+    ],
+    "raw_test": [
+      1.8140832064278243,
+      7.448494503919441
+    ],
+    "refit_test": [
+      1.4307115708409697,
+      7.448494503919441
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.009000000000000001,
+    "refit_version": 2
+  },
+  "malonaldehyde/42/stage2": {
+    "molecule": "malonaldehyde",
+    "seed": 42,
+    "recipe": "stage2",
+    "atoms": 9,
+    "steps": 560,
+    "clipped": 160,
+    "tail_clipped": 84,
+    "max_grad": 309.64190673828125,
+    "median_grad": 5.215811252593994,
+    "penalty": 0.0001,
+    "raw_val": [
+      2.3302105340605976,
+      6.836106960399302
+    ],
+    "refit_val": [
+      1.012450399440695,
+      6.836106960399302
+    ],
+    "raw_test": [
+      2.3472900732658104,
+      6.962815203172704
+    ],
+    "refit_test": [
+      1.3031349625880466,
+      6.962815203172704
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "malonaldehyde/43/atoms": {
+    "molecule": "malonaldehyde",
+    "seed": 43,
+    "recipe": "atoms",
+    "atoms": 9,
+    "steps": 560,
+    "clipped": 203,
+    "tail_clipped": 79,
+    "max_grad": 88.3391342163086,
+    "median_grad": 6.555705785751343,
+    "penalty": 0.0001,
+    "raw_val": [
+      1.7232639883711727,
+      5.324577886909615
+    ],
+    "refit_val": [
+      1.0816251547159936,
+      5.324577886909615
+    ],
+    "raw_test": [
+      1.9617455193928777,
+      5.417014503007798
+    ],
+    "refit_test": [
+      1.3090457433211782,
+      5.417014503007798
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "malonaldehyde/43/original": {
+    "molecule": "malonaldehyde",
+    "seed": 43,
+    "recipe": "original",
+    "atoms": 9,
+    "steps": 560,
+    "clipped": 510,
+    "tail_clipped": 82,
+    "max_grad": 272.49200439453125,
+    "median_grad": 31.31335163116455,
+    "penalty": 0.01,
+    "raw_val": [
+      1.7161837481328348,
+      6.752221526857646
+    ],
+    "refit_val": [
+      1.1892776489025891,
+      6.752221526857646
+    ],
+    "raw_test": [
+      1.7415364456068119,
+      6.981015905650492
+    ],
+    "refit_test": [
+      1.3976122017909347,
+      6.981015905650492
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.009000000000000001,
+    "refit_version": 2
+  },
+  "malonaldehyde/43/stage2": {
+    "molecule": "malonaldehyde",
+    "seed": 43,
+    "recipe": "stage2",
+    "atoms": 9,
+    "steps": 560,
+    "clipped": 208,
+    "tail_clipped": 84,
+    "max_grad": 178.6584014892578,
+    "median_grad": 6.555705785751343,
+    "penalty": 0.0001,
+    "raw_val": [
+      1.703155442767411,
+      7.238329667022543
+    ],
+    "refit_val": [
+      1.1044230010884348,
+      7.238329667022543
+    ],
+    "raw_test": [
+      2.0182325870771365,
+      7.301849106110143
+    ],
+    "refit_test": [
+      1.3283729306643863,
+      7.301849106110143
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "naphthalene/42/original": {
+    "molecule": "naphthalene",
+    "seed": 42,
+    "recipe": "original",
+    "atoms": 18,
+    "steps": 560,
+    "clipped": 545,
+    "tail_clipped": 84,
+    "max_grad": 1106.0880126953125,
+    "median_grad": 120.97983932495117,
+    "penalty": 0.0001,
+    "raw_val": [
+      9.228878195821835,
+      7.288053435140379
+    ],
+    "refit_val": [
+      1.1099812307429602,
+      7.288053435140379
+    ],
+    "raw_test": [
+      9.065194085393728,
+      7.1307930374208155
+    ],
+    "refit_test": [
+      1.0483721314110426,
+      7.1307930374208155
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.018000000000000002,
+    "refit_version": 2
+  },
+  "naphthalene/42/atoms": {
+    "molecule": "naphthalene",
+    "seed": 42,
+    "recipe": "atoms",
+    "atoms": 18,
+    "steps": 560,
+    "clipped": 327,
+    "tail_clipped": 83,
+    "max_grad": 476.17852783203125,
+    "median_grad": 18.096458435058594,
+    "penalty": 0.0001,
+    "raw_val": [
+      8.099028734029616,
+      5.611073726757602
+    ],
+    "refit_val": [
+      1.275955913045209,
+      5.611073726757602
+    ],
+    "raw_test": [
+      7.99331279935268,
+      5.55962406749109
+    ],
+    "refit_test": [
+      1.2672009261390826,
+      5.55962406749109
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "naphthalene/42/stage2": {
+    "molecule": "naphthalene",
+    "seed": 42,
+    "recipe": "stage2",
+    "atoms": 18,
+    "steps": 560,
+    "clipped": 328,
+    "tail_clipped": 84,
+    "max_grad": 800.2655029296875,
+    "median_grad": 18.6074161529541,
+    "penalty": 0.0001,
+    "raw_val": [
+      8.513966426239904,
+      6.632795996689816
+    ],
+    "refit_val": [
+      1.2925712978499178,
+      6.632795996689816
+    ],
+    "raw_test": [
+      8.373226549740195,
+      6.535821992418638
+    ],
+    "refit_test": [
+      1.2948581453650831,
+      6.535821992418638
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "naphthalene/43/atoms": {
+    "molecule": "naphthalene",
+    "seed": 43,
+    "recipe": "atoms",
+    "atoms": 18,
+    "steps": 560,
+    "clipped": 313,
+    "tail_clipped": 84,
+    "max_grad": 476.9986877441406,
+    "median_grad": 13.195104122161865,
+    "penalty": 0.0001,
+    "raw_val": [
+      4.746401620115876,
+      5.131418747252879
+    ],
+    "refit_val": [
+      1.2768854288549392,
+      5.131418747252879
+    ],
+    "raw_test": [
+      4.670714918505439,
+      5.020628921507288
+    ],
+    "refit_test": [
+      1.264274060683249,
+      5.020628921507288
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "naphthalene/43/original": {
+    "molecule": "naphthalene",
+    "seed": 43,
+    "recipe": "original",
+    "atoms": 18,
+    "steps": 560,
+    "clipped": 553,
+    "tail_clipped": 83,
+    "max_grad": 765.027587890625,
+    "median_grad": 115.17044448852539,
+    "penalty": 0.0001,
+    "raw_val": [
+      3.0210180911433326,
+      8.305360737010725
+    ],
+    "refit_val": [
+      1.3591376565157134,
+      8.305360737010725
+    ],
+    "raw_test": [
+      2.9225009646814897,
+      8.095657577614691
+    ],
+    "refit_test": [
+      1.2611531694553264,
+      8.095657577614691
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.018000000000000002,
+    "refit_version": 2
+  },
+  "naphthalene/43/stage2": {
+    "molecule": "naphthalene",
+    "seed": 43,
+    "recipe": "stage2",
+    "atoms": 18,
+    "steps": 560,
+    "clipped": 313,
+    "tail_clipped": 84,
+    "max_grad": 922.5565185546875,
+    "median_grad": 13.341395854949951,
+    "penalty": 0.0001,
+    "raw_val": [
+      4.278432012885787,
+      5.419571744243058
+    ],
+    "refit_val": [
+      1.2929712007653507,
+      5.419571744243058
+    ],
+    "raw_test": [
+      4.20685320981147,
+      5.288499374277561
+    ],
+    "refit_test": [
+      1.2662399051487228,
+      5.288499374277561
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "salicylic/42/atoms": {
+    "molecule": "salicylic",
+    "seed": 42,
+    "recipe": "atoms",
+    "atoms": 16,
+    "steps": 560,
+    "clipped": 183,
+    "tail_clipped": 81,
+    "max_grad": 209.22174072265625,
+    "median_grad": 5.386967182159424,
+    "penalty": 0.0001,
+    "raw_val": [
+      7.2055066020666345,
+      6.484229417689751
+    ],
+    "refit_val": [
+      1.606187355469956,
+      6.484229417689751
+    ],
+    "raw_test": [
+      6.864518101073486,
+      6.536804896753443
+    ],
+    "refit_test": [
+      1.6447450148798453,
+      6.536804896753443
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "salicylic/42/original": {
+    "molecule": "salicylic",
+    "seed": 42,
+    "recipe": "original",
+    "atoms": 16,
+    "steps": 560,
+    "clipped": 544,
+    "tail_clipped": 84,
+    "max_grad": 984.6810302734375,
+    "median_grad": 63.38665771484375,
+    "penalty": 0.0001,
+    "raw_val": [
+      5.69539531885448,
+      9.256316808741298
+    ],
+    "refit_val": [
+      1.657804227069846,
+      9.256316808741298
+    ],
+    "raw_test": [
+      5.521051026293321,
+      9.1937488185097
+    ],
+    "refit_test": [
+      1.7954961185541833,
+      9.1937488185097
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.016,
+    "refit_version": 2
+  },
+  "salicylic/42/stage2": {
+    "molecule": "salicylic",
+    "seed": 42,
+    "recipe": "stage2",
+    "atoms": 16,
+    "steps": 560,
+    "clipped": 186,
+    "tail_clipped": 84,
+    "max_grad": 320.367919921875,
+    "median_grad": 5.386967182159424,
+    "penalty": 0.0001,
+    "raw_val": [
+      5.920617664534348,
+      6.961166699637883
+    ],
+    "refit_val": [
+      1.6217853975840626,
+      6.961166699637883
+    ],
+    "raw_test": [
+      5.604173614499928,
+      6.976345078073354
+    ],
+    "refit_test": [
+      1.6535512317834673,
+      6.976345078073354
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "salicylic/43/atoms": {
+    "molecule": "salicylic",
+    "seed": 43,
+    "recipe": "atoms",
+    "atoms": 16,
+    "steps": 560,
+    "clipped": 299,
+    "tail_clipped": 83,
+    "max_grad": 202.2443084716797,
+    "median_grad": 11.892702579498291,
+    "penalty": 0.0001,
+    "raw_val": [
+      5.06731332939853,
+      8.27433205112857
+    ],
+    "refit_val": [
+      1.5631142568940959,
+      8.27433205112857
+    ],
+    "raw_test": [
+      4.910047077373633,
+      8.216739948568344
+    ],
+    "refit_test": [
+      1.8194485207989146,
+      8.216739948568344
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "salicylic/43/original": {
+    "molecule": "salicylic",
+    "seed": 43,
+    "recipe": "original",
+    "atoms": 16,
+    "steps": 560,
+    "clipped": 535,
+    "tail_clipped": 83,
+    "max_grad": 619.5957641601562,
+    "median_grad": 74.22567367553711,
+    "penalty": 0.0001,
+    "raw_val": [
+      2.432903668910967,
+      10.031655611539456
+    ],
+    "refit_val": [
+      1.7091734980062938,
+      10.031655611539456
+    ],
+    "raw_test": [
+      2.483036009468151,
+      10.147521328260744
+    ],
+    "refit_test": [
+      1.8392926573977775,
+      10.147521328260744
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.016,
+    "refit_version": 2
+  },
+  "salicylic/43/stage2": {
+    "molecule": "salicylic",
+    "seed": 43,
+    "recipe": "stage2",
+    "atoms": 16,
+    "steps": 560,
+    "clipped": 300,
+    "tail_clipped": 84,
+    "max_grad": 364.031494140625,
+    "median_grad": 12.847550392150879,
+    "penalty": 0.0001,
+    "raw_val": [
+      5.916288653474112,
+      7.576918770360552
+    ],
+    "refit_val": [
+      1.5442113091976353,
+      7.576918770360552
+    ],
+    "raw_test": [
+      5.7243285845883065,
+      7.585345594883655
+    ],
+    "refit_test": [
+      1.8125960675899933,
+      7.585345594883655
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "azobenzene/42/original": {
+    "molecule": "azobenzene",
+    "seed": 42,
+    "recipe": "original",
+    "atoms": 24,
+    "steps": 560,
+    "clipped": 549,
+    "tail_clipped": 84,
+    "max_grad": 2338.4287109375,
+    "median_grad": 135.3625717163086,
+    "penalty": 0.0001,
+    "raw_val": [
+      2.7560311579736663,
+      7.623200950234959
+    ],
+    "refit_val": [
+      2.0115111485933994,
+      7.623200950234959
+    ],
+    "raw_test": [
+      3.0934696641138544,
+      7.577022185759023
+    ],
+    "refit_test": [
+      2.0770798046921755,
+      7.577022185759023
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.024,
+    "refit_version": 2
+  },
+  "azobenzene/42/atoms": {
+    "molecule": "azobenzene",
+    "seed": 42,
+    "recipe": "atoms",
+    "atoms": 24,
+    "steps": 560,
+    "clipped": 243,
+    "tail_clipped": 76,
+    "max_grad": 137.3360137939453,
+    "median_grad": 8.265021800994873,
+    "penalty": 0.0001,
+    "raw_val": [
+      3.080376659621379,
+      6.917129505639387
+    ],
+    "refit_val": [
+      2.0021580976913356,
+      6.917129505639387
+    ],
+    "raw_test": [
+      3.5722771109037694,
+      6.785164851957163
+    ],
+    "refit_test": [
+      2.1243318463933747,
+      6.785164851957163
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "azobenzene/42/stage2": {
+    "molecule": "azobenzene",
+    "seed": 42,
+    "recipe": "stage2",
+    "atoms": 24,
+    "steps": 560,
+    "clipped": 251,
+    "tail_clipped": 84,
+    "max_grad": 264.8135681152344,
+    "median_grad": 8.382753849029541,
+    "penalty": 0.0001,
+    "raw_val": [
+      3.5284683596360082,
+      7.077106763164954
+    ],
+    "refit_val": [
+      1.9661494560677966,
+      7.077106763164954
+    ],
+    "raw_test": [
+      3.6737806156302213,
+      7.010786352612209
+    ],
+    "refit_test": [
+      2.1088480915473156,
+      7.010786352612209
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "azobenzene/43/atoms": {
+    "molecule": "azobenzene",
+    "seed": 43,
+    "recipe": "atoms",
+    "atoms": 24,
+    "steps": 560,
+    "clipped": 249,
+    "tail_clipped": 79,
+    "max_grad": 221.364501953125,
+    "median_grad": 8.301219463348389,
+    "penalty": 0.0001,
+    "raw_val": [
+      3.007821553447684,
+      7.520555242352374
+    ],
+    "refit_val": [
+      2.1815851978194587,
+      7.520555242352374
+    ],
+    "raw_test": [
+      3.4337508374571826,
+      7.5204310356536705
+    ],
+    "refit_test": [
+      2.3231270305394673,
+      7.5204310356536705
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "azobenzene/43/original": {
+    "molecule": "azobenzene",
+    "seed": 43,
+    "recipe": "original",
+    "atoms": 24,
+    "steps": 560,
+    "clipped": 547,
+    "tail_clipped": 84,
+    "max_grad": 1056.906005859375,
+    "median_grad": 118.21381759643555,
+    "penalty": 0.0001,
+    "raw_val": [
+      3.7630710686066777,
+      7.964339109426987
+    ],
+    "refit_val": [
+      1.8736144441877514,
+      7.964339109426987
+    ],
+    "raw_test": [
+      4.085600506658011,
+      7.939680669467905
+    ],
+    "refit_test": [
+      2.1037630445797504,
+      7.939680669467905
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.024,
+    "refit_version": 2
+  },
+  "azobenzene/43/stage2": {
+    "molecule": "azobenzene",
+    "seed": 43,
+    "recipe": "stage2",
+    "atoms": 24,
+    "steps": 560,
+    "clipped": 254,
+    "tail_clipped": 84,
+    "max_grad": 386.6059265136719,
+    "median_grad": 8.522050857543945,
+    "penalty": 0.001,
+    "raw_val": [
+      3.058141974226146,
+      6.504294158453486
+    ],
+    "refit_val": [
+      2.1873196839419506,
+      6.504294158453486
+    ],
+    "raw_test": [
+      3.446955837397354,
+      6.508810389072368
+    ],
+    "refit_test": [
+      2.4403880676416065,
+      6.508810389072368
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "paracetamol/42/atoms": {
+    "molecule": "paracetamol",
+    "seed": 42,
+    "recipe": "atoms",
+    "atoms": 20,
+    "steps": 560,
+    "clipped": 301,
+    "tail_clipped": 73,
+    "max_grad": 81.79170989990234,
+    "median_grad": 10.993477821350098,
+    "penalty": 0.0001,
+    "raw_val": [
+      4.803011960283584,
+      8.026612232503437
+    ],
+    "refit_val": [
+      2.8001041930410793,
+      8.026612232503437
+    ],
+    "raw_test": [
+      4.613566564480834,
+      7.855463455210552
+    ],
+    "refit_test": [
+      2.704896026110873,
+      7.855463455210552
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "paracetamol/42/original": {
+    "molecule": "paracetamol",
+    "seed": 42,
+    "recipe": "original",
+    "atoms": 20,
+    "steps": 560,
+    "clipped": 546,
+    "tail_clipped": 83,
+    "max_grad": 1507.788818359375,
+    "median_grad": 99.50960159301758,
+    "penalty": 0.0001,
+    "raw_val": [
+      10.687258064738671,
+      12.554812748963906
+    ],
+    "refit_val": [
+      2.5566554379806803,
+      12.554812748963906
+    ],
+    "raw_test": [
+      10.357279818542452,
+      12.229676105080895
+    ],
+    "refit_test": [
+      2.469847566269891,
+      12.229676105080895
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.02,
+    "refit_version": 2
+  },
+  "paracetamol/42/stage2": {
+    "molecule": "paracetamol",
+    "seed": 42,
+    "recipe": "stage2",
+    "atoms": 20,
+    "steps": 560,
+    "clipped": 310,
+    "tail_clipped": 82,
+    "max_grad": 178.7525177001953,
+    "median_grad": 11.436380863189697,
+    "penalty": 0.0001,
+    "raw_val": [
+      4.795081558047968,
+      8.10737314958336
+    ],
+    "refit_val": [
+      2.8785320742790645,
+      8.10737314958336
+    ],
+    "raw_test": [
+      4.564895482702241,
+      7.879073894422896
+    ],
+    "refit_test": [
+      2.7357525875937654,
+      7.879073894422896
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "paracetamol/43/atoms": {
+    "molecule": "paracetamol",
+    "seed": 43,
+    "recipe": "atoms",
+    "atoms": 20,
+    "steps": 560,
+    "clipped": 248,
+    "tail_clipped": 72,
+    "max_grad": 107.18447875976562,
+    "median_grad": 8.547789096832275,
+    "penalty": 0.0001,
+    "raw_val": [
+      4.0777820379876175,
+      9.165107373025867
+    ],
+    "refit_val": [
+      2.530266639198544,
+      9.165107373025867
+    ],
+    "raw_test": [
+      3.906569070230489,
+      8.933385041576674
+    ],
+    "refit_test": [
+      2.583319178352099,
+      8.933385041576674
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  },
+  "paracetamol/43/original": {
+    "molecule": "paracetamol",
+    "seed": 43,
+    "recipe": "original",
+    "atoms": 20,
+    "steps": 560,
+    "clipped": 536,
+    "tail_clipped": 83,
+    "max_grad": 860.7051391601562,
+    "median_grad": 91.08322143554688,
+    "penalty": 0.1,
+    "raw_val": [
+      3.224096274616386,
+      10.743332913964853
+    ],
+    "refit_val": [
+      2.7711646590141754,
+      10.743332913964853
+    ],
+    "raw_test": [
+      3.321882713852119,
+      10.452749404086406
+    ],
+    "refit_test": [
+      2.8819431756737686,
+      10.452749404086406
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.02,
+    "refit_version": 2
+  },
+  "paracetamol/43/stage2": {
+    "molecule": "paracetamol",
+    "seed": 43,
+    "recipe": "stage2",
+    "atoms": 20,
+    "steps": 560,
+    "clipped": 259,
+    "tail_clipped": 83,
+    "max_grad": 139.1224822998047,
+    "median_grad": 8.995615482330322,
+    "penalty": 0.0001,
+    "raw_val": [
+      3.848672563352011,
+      9.570475435349282
+    ],
+    "refit_val": [
+      2.6490041597971867,
+      9.570475435349282
+    ],
+    "raw_test": [
+      3.7862719930429876,
+      9.335751520803955
+    ],
+    "refit_test": [
+      2.652288838989307,
+      9.335751520803955
+    ],
+    "max_force_delta": 0.0,
+    "feature_scale_floor": 0.001,
+    "refit_version": 2
+  }
+}

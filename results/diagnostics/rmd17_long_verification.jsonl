@@ -1,0 +1,9 @@
+{"molecule": "ethanol", "pairs_checked": 24, "max_abs_difference": [5.700943825104332e-05, 2.5908578926703285e-07]}
+{"molecule": "toluene", "pairs_checked": 24, "max_abs_difference": [1.1019805583600828e-06, 1.0045215237397542e-07]}
+{"molecule": "uracil", "pairs_checked": 24, "max_abs_difference": [6.4730776784927e-05, 1.5001022468652536e-07]}
+{"molecule": "benzene", "pairs_checked": 24, "max_abs_difference": [2.8076121907361085e-05, 8.703661213971259e-08]}
+{"molecule": "malonaldehyde", "pairs_checked": 24, "max_abs_difference": [6.616905443479482e-05, 4.023329438496148e-07]}
+{"molecule": "naphthalene", "pairs_checked": 24, "max_abs_difference": [1.0650114745658357e-06, 1.2768364499038398e-07]}
+{"molecule": "salicylic", "pairs_checked": 24, "max_abs_difference": [1.1836102657980518e-06, 1.1689220436039705e-07]}
+{"molecule": "azobenzene", "pairs_checked": 24, "max_abs_difference": [0.00015065782645251602, 9.815214303543485e-07]}
+{"molecule": "paracetamol", "pairs_checked": 24, "max_abs_difference": [9.849365824265988e-05, 1.4996572090808513e-06]}

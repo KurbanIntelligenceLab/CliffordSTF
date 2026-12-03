@@ -23,12 +23,12 @@ from cliffordstf.models._algebra.geometric_algebra import GeometricAlgebra
 # scatter_softmax is a torch_scatter C++ custom op that Dynamo cannot trace
 # through (fails at fake-tensor propagation). Wrap it in an eager helper so
 # torch.compile graph-breaks here and keeps going for the rest of the model.
-def _scatter_softmax_eager_raw(logits: torch.Tensor, dst: torch.Tensor) -> torch.Tensor:
-    return cast(torch.Tensor, scatter_softmax(logits, dst, dim=0))
+def _scatter_softmax_eager_raw(logits: torch.Tensor, dst: torch.Tensor, n_nodes: int) -> torch.Tensor:
+    return cast(torch.Tensor, scatter_softmax(logits, dst, dim=0, dim_size=n_nodes))
 
 
-_scatter_softmax_eager: Callable[[torch.Tensor, torch.Tensor], torch.Tensor] = cast(
-    Callable[[torch.Tensor, torch.Tensor], torch.Tensor],
+_scatter_softmax_eager: Callable[[torch.Tensor, torch.Tensor, int], torch.Tensor] = cast(
+    Callable[[torch.Tensor, torch.Tensor, int], torch.Tensor],
     torch.compiler.disable(_scatter_softmax_eager_raw),  # type: ignore[no-untyped-call]
 )
 
@@ -116,10 +116,9 @@ class CliffordAttention(nn.Module):
             h_j: ``(E, C)`` sender grade-0 features.
             dist: ``(E,)`` edge distances.
             dst: ``(E,)`` destination indices.
-            n_nodes: Number of nodes (unused; preserved for call-site stability).
+            n_nodes: Number of destination nodes for the segmented softmax.
             rbf: ``(E, n_rbf)`` pre-computed RBF; recomputed from ``dist`` if None.
         """
-        del n_nodes  # unused; kept in signature for call-site stability
         q = self.q_proj(h_i)
         k = self.k_proj(h_j)
         rbf_w = self.rbf_proj(rbf if rbf is not None else self.rbf(dist))
@@ -131,7 +130,7 @@ class CliffordAttention(nn.Module):
 
         attn_logits = (q * k * rbf_w).sum(-1) * self.scale
 
-        attn = _scatter_softmax_eager(attn_logits, dst)
+        attn = _scatter_softmax_eager(attn_logits, dst, n_nodes)
         attn = attn.mean(dim=-1)
 
         return attn.unsqueeze(-1).unsqueeze(-1)

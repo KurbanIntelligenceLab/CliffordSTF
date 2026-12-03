@@ -1,0 +1,90 @@
+[
+  {
+    "molecule": "ethanol",
+    "seed": 1,
+    "frames": 1000,
+    "energy_mae": 0.4139595071437507,
+    "force_mae": 1.9438578526973698,
+    "max_force_component_delta_probe": 6.87805368215777e-12,
+    "max_frame_energy_error_delta": 2.9103830456733704e-11,
+    "max_frame_force_mae_delta": 1.879829625295315e-12,
+    "ids_sha256": "bea272c2491a27011ec394836b57d67c8f54780c795454b391a0916ec13e11ef"
+  },
+  {
+    "molecule": "ethanol",
+    "seed": 2,
+    "frames": 1000,
+    "energy_mae": 0.41391625479287175,
+    "force_mae": 1.9294738827240545,
+    "max_force_component_delta_probe": 1.3642420526593924e-11,
+    "max_frame_energy_error_delta": 2.9103830456733704e-11,
+    "max_frame_force_mae_delta": 2.9678481894279685e-12,
+    "ids_sha256": "bea272c2491a27011ec394836b57d67c8f54780c795454b391a0916ec13e11ef"
+  },
+  {
+    "molecule": "ethanol",
+    "seed": 3,
+    "frames": 1000,
+    "energy_mae": 0.4052187791163597,
+    "force_mae": 1.923440161655678,
+    "max_force_component_delta_probe": 1.0913936421275139e-11,
+    "max_frame_energy_error_delta": 2.9103830456733704e-11,
+    "max_frame_force_mae_delta": 3.1965541325007507e-12,
+    "ids_sha256": "bea272c2491a27011ec394836b57d67c8f54780c795454b391a0916ec13e11ef"
+  },
+  {
+    "molecule": "ethanol",
+    "seed": 4,
+    "frames": 1000,
+    "energy_mae": 0.4076202646791353,
+    "force_mae": 1.9214686953511937,
+    "max_force_component_delta_probe": 1.0686562745831907e-11,
+    "max_frame_energy_error_delta": 2.9103830456733704e-11,
+    "max_frame_force_mae_delta": 2.912670105104098e-12,
+    "ids_sha256": "bea272c2491a27011ec394836b57d67c8f54780c795454b391a0916ec13e11ef"
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 1,
+    "frames": 1000,
+    "energy_mae": 2.0725530291545438,
+    "force_mae": 6.515418847639706,
+    "max_force_component_delta_probe": 7.531752999057062e-13,
+    "max_frame_energy_error_delta": 5.820766091346741e-11,
+    "max_frame_force_mae_delta": 1.056932319443149e-13,
+    "ids_sha256": "bea272c2491a27011ec394836b57d67c8f54780c795454b391a0916ec13e11ef"
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 2,
+    "frames": 1000,
+    "energy_mae": 2.102491043024056,
+    "force_mae": 6.523176333346484,
+    "max_force_component_delta_probe": 1.4210854715202004e-12,
+    "max_frame_energy_error_delta": 5.820766091346741e-11,
+    "max_frame_force_mae_delta": 1.0125233984581428e-13,
+    "ids_sha256": "bea272c2491a27011ec394836b57d67c8f54780c795454b391a0916ec13e11ef"
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 3,
+    "frames": 1000,
+    "energy_mae": 2.0367168769507553,
+    "force_mae": 6.465402808169847,
+    "max_force_component_delta_probe": 1.1155520951433573e-12,
+    "max_frame_energy_error_delta": 5.820766091346741e-11,
+    "max_frame_force_mae_delta": 8.970602038971265e-14,
+    "ids_sha256": "bea272c2491a27011ec394836b57d67c8f54780c795454b391a0916ec13e11ef"
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 4,
+    "frames": 1000,
+    "energy_mae": 2.094818292855867,
+    "force_mae": 6.529046152260519,
+    "max_force_component_delta_probe": 9.130474154517287e-13,
+    "max_frame_energy_error_delta": 5.820766091346741e-11,
+    "max_frame_force_mae_delta": 1.0125233984581428e-13,
+    "ids_sha256": "bea272c2491a27011ec394836b57d67c8f54780c795454b391a0916ec13e11ef"
+  }
+]

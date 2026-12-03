@@ -313,7 +313,6 @@ class CliffordSTFAlgebra(CliffordAlgebra):
         grades_b: tuple[int, ...] = ALL_GRADES,
     ) -> torch.Tensor:
         """Full augmented product: GP on Clifford + STF generation/coupling."""
-        d = clifford_stf_dim(stf_mode)
         a_cl, a_s2, a_s3 = split_aug_mv(a, stf_mode)
         b_cl, b_s2, b_s3 = split_aug_mv(b, stf_mode)
 
@@ -327,36 +326,24 @@ class CliffordSTFAlgebra(CliffordAlgebra):
 
         out_s2 = compute_stf2_product(a_vec, b_vec)
 
-        if a_s2 is not None:
-            out_s2 = out_s2 + contract_stf2_vec_to_stf2(a_s2, b_vec)
-        if b_s2 is not None:
-            out_s2 = out_s2 + contract_stf2_vec_to_stf2(b_s2, a_vec)
-
-        if a_s2 is not None and b_s2 is not None:
-            s2_scalar = stf2_inner(a_s2, b_s2)
-            out_cl[..., 0:1] = out_cl[..., 0:1] + s2_scalar
-
-        out_s3: torch.Tensor | None = None
+        assert a_s2 is not None and b_s2 is not None
+        # Identical operands occur in the three-body self product.
+        same = a is b
+        left = contract_stf2_vec_to_stf2(a_s2, b_vec)
+        right = left if same else contract_stf2_vec_to_stf2(b_s2, a_vec)
+        out_s2 = out_s2 + left + right
+        scalar = out_cl[..., :1] + stf2_inner(a_s2, b_s2)
+        parts = [scalar, out_cl[..., 1:]]
         if stf_mode == "stf2+stf3":
-            out_s3 = a_cl.new_zeros(*a_vec.shape[:-1], STF3_DIM)
-            if a_s2 is not None:
-                out_s3 = out_s3 + compute_stf3_product(a_s2, b_vec)
-            if b_s2 is not None:
-                out_s3 = out_s3 + compute_stf3_product(b_s2, a_vec)
-
-            if a_s3 is not None:
-                out_s2 = out_s2 + contract_stf3_vec_to_stf2(a_s3, b_vec)
-            if b_s3 is not None:
-                out_s2 = out_s2 + contract_stf3_vec_to_stf2(b_s3, a_vec)
-
-        out = torch.empty(*a.shape[:-1], d, device=a.device, dtype=a.dtype)
-        out[..., :CL_DIM] = out_cl
-        out[..., CL_DIM:AUG13_DIM] = out_s2
-        if stf_mode == "stf2+stf3":
-            assert out_s3 is not None
-            out[..., AUG13_DIM:AUG20_DIM] = out_s3
-
-        return out
+            assert a_s3 is not None and b_s3 is not None
+            generated = compute_stf3_product(a_s2, b_vec)
+            out_s3 = generated + (generated if same else compute_stf3_product(b_s2, a_vec))
+            contracted = contract_stf3_vec_to_stf2(a_s3, b_vec)
+            right = contracted if same else contract_stf3_vec_to_stf2(b_s3, a_vec)
+            parts.extend([out_s2 + contracted + right, out_s3])
+        else:
+            parts.append(out_s2)
+        return torch.cat(parts, dim=-1).to(a.dtype)
 
 
 class CliffordSTFLinear(nn.Module):

@@ -3,8 +3,7 @@
 ``compute_loss`` dispatches on ``cfg.dataset.task_type``:
 
 * ``"energy_forces"`` (default) and ``"s2ef"`` — energy + autograd forces.
-* ``"scalar"`` and ``"is2re"`` — energy-only regression (QM9, Molecule3D,
-  OC20/OC22 IS2RE).
+* ``"scalar"`` and ``"is2re"`` — energy-only regression (OC20/OC22 IS2RE).
 
 ``cfg.dataset.*`` controls per-component loss kernels and weighting,
 ``cfg.training.loss`` (``"mse"`` or ``"l1"``) sets the default kernel.

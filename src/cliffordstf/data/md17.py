@@ -101,13 +101,25 @@ def build_md17_loaders(cfg: DictConfig) -> list[LoaderSet]:
     for molecule in molecules:
         full_dataset = MD17Dataset(root=ds_cfg.data_root, molecule=molecule)
 
-        if k_folds == 1:
+        split_dir = ds_cfg.get("split_dir", None)
+        split_id = ds_cfg.get("split_id", None)
+        if split_dir is not None and split_id is not None:
+            # GotenNet / Christensen-von-Lilienfeld official rMD17 splits:
+            # index_train_0X.csv (1000-conformation train pool) + index_test_0X.csv (1000 test).
+            # The train pool is split into (max_train_samples) train / remainder val downstream.
+            import numpy as _np
+            from pathlib import Path as _Path
+            sd = _Path(split_dir)
+            tr_pool = _np.loadtxt(sd / f"index_train_{int(split_id):02d}.csv", dtype=int).tolist()
+            te_idx = _np.loadtxt(sd / f"index_test_{int(split_id):02d}.csv", dtype=int).tolist()
+            splits: list[tuple[int, list[int], list[int]]] = [(1, tr_pool, te_idx)]
+        elif k_folds == 1:
             test_samples = int(ds_cfg.get("test_samples", 1000))
             n = len(full_dataset)
             indices = torch.randperm(n, generator=torch.Generator().manual_seed(0)).tolist()
             test_idx = indices[-test_samples:]
             train_idx = indices[:-test_samples]
-            splits: list[tuple[int, list[int], list[int]]] = [(1, train_idx, test_idx)]
+            splits = [(1, train_idx, test_idx)]
         else:
             kf = KFold(n_splits=k_folds, shuffle=True, random_state=seed)
             splits = [

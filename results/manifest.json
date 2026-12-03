@@ -1,5 +1,5 @@
 {
-  "README.md": "24d42b6f24a52ecfa25206e2bc3ee792c83476b933e4b37e530bdfd104580a82",
+  "README.md": "4dccb31f8181086315d84a1b0e2e610715beb107683cec8ed9aa54d6417d7c22",
   "benchmarks/ablation_rmd17.json": "9c238c0f24ebfb9467545598c046f97ee1584f76f95e10ccb4cbb323e7b336f1",
   "benchmarks/cliffordstf_accuracy.json": "2e0d4f144dd9c9ab88a86f62678c03e21a91aad9c480356e5f47d22e76551ec2",
   "benchmarks/cross_track_stability.json": "4581697147b952fbc504fc615dd379306e8d594a0bd2e25083a8ebb3ac13d1e3",
@@ -21,7 +21,7 @@
   "conservative_readouts/fits/uracil.json": "90c8aba1e3d1a76dd692988f08be6fefd51395ee83434564b341aa70b0ccb3b0",
   "conservative_readouts/scores.json": "db9ea7e373314eaa2664a678b5f005d1c68152fe4d69c4647fb219b39ef47008",
   "conservative_readouts/splits.npz": "870ac96f75209995e0a4e0a2fcf088574b602250f8c55ce83d08ad991d1f15b9",
-  "diagnostics/architecture_comparison_scores.json": "2fcb5ef37d4ae6955004382fbf89170425fe2fe77190c377c42de86b3b1e7082",
+  "diagnostics/architecture_comparison_scores.json": "b86e7f41f3f8975680f6d51ce7e19dd3636452447b901697e6c6028e2809e6ee",
   "diagnostics/clebsch_gordan_verification.json": "3ed16ead8dc6f5c084db31073df52e2ce9b53fa716466439e42f892f6fc51084",
   "diagnostics/cross_molecule_transfer.json": "c9a04fc68b95cb5834457d73685ddca6471df3a9c13f379ae7dcb5d76570dcfa",
   "diagnostics/direct_force_checkpoint_scores.json": "6fca6038ec1053eb6441a104bc0807e6a692d00ac9bb76e01ad5fa7659adaccb",

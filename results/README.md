@@ -11,4 +11,4 @@
 
 The molecular records use kcal/mol and kcal/mol/Å. Historical benchmark records carry their original units. Weak-force cosine uses reference norm below 1 kcal/mol/Å. An absent weak-force score indicates zero qualifying observations. Historical direct-force and later conservative experiments have distinct frame selections.
 
-The [index](index.json) locates records and their associated code. The [manifest](manifest.json) records SHA-256 for every other file in this directory. Run `python3 experiments/verify_results.py` from the project root to check the full inventory.
+The [architecture comparison records](diagnostics/architecture_comparison_scores.json) contain strict lower-order, edge-only and full-model runs for the short ten-molecule screen and the longer two-molecule comparison. The [index](index.json) locates records and their associated code. The [manifest](manifest.json) records SHA-256 for every other file in this directory. Run `python3 experiments/verify_results.py` from the project root to check the full inventory.

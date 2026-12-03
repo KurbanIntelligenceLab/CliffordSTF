@@ -8,7 +8,7 @@ from statistics import mean
 ROOT = Path(__file__).resolve().parents[1] / "results"
 
 
-def main():
+def main() -> None:
     manifest = json.loads((ROOT / "manifest.json").read_text())
     files = {str(p.relative_to(ROOT)): p for p in ROOT.rglob("*") if p.is_file()}
     del files["manifest.json"]

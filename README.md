@@ -1,6 +1,11 @@
 # Geometric algebra meets Cartesian tensors: higher-order equivariance for interatomic potentials
 
-Can Polat, Mustafa Kurban, Erchin Serpedin, and Hasan Kurban
+Can Polat<sup>a</sup>, Mustafa Kurban<sup>b,c</sup>, Erchin Serpedin<sup>a</sup>, and Hasan Kurban<sup>d</sup>
+
+<sup>a</sup> Department of Electrical and Computer Engineering, Texas A&M University, College Station, Texas, USA.<br>
+<sup>b</sup> Department of Electrical and Computer Engineering, Texas A&M University at Qatar, Doha, Qatar.<br>
+<sup>c</sup> Department of Prosthetics and Orthotics, Ankara University, Ankara, Turkey.<br>
+<sup>d</sup> College of Science and Engineering, Hamad Bin Khalifa University, Doha, Qatar.
 
 ## Abstract
 

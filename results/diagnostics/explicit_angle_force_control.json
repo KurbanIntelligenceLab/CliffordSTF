@@ -1,0 +1,178 @@
+[
+  {
+    "molecule": "ethanol",
+    "seed": 1,
+    "angular": false,
+    "features": 72,
+    "energy_mae": 1.8077996356977237,
+    "force_mae": 6.494315823140763,
+    "cosine": 0.8809901437274369,
+    "energy_ridge": 1e-06,
+    "force_ridge": 1e-06
+  },
+  {
+    "molecule": "ethanol",
+    "seed": 2,
+    "angular": false,
+    "features": 72,
+    "energy_mae": 1.8020070909877395,
+    "force_mae": 6.490429423141866,
+    "cosine": 0.8811266785245421,
+    "energy_ridge": 1e-06,
+    "force_ridge": 1e-06
+  },
+  {
+    "molecule": "ethanol",
+    "seed": 3,
+    "angular": false,
+    "features": 72,
+    "energy_mae": 1.8201122504066007,
+    "force_mae": 6.474081408710949,
+    "cosine": 0.8819605129593796,
+    "energy_ridge": 1e-06,
+    "force_ridge": 1e-06
+  },
+  {
+    "molecule": "ethanol",
+    "seed": 4,
+    "angular": false,
+    "features": 72,
+    "energy_mae": 1.8073650032524893,
+    "force_mae": 6.489504864959329,
+    "cosine": 0.8811038836143119,
+    "energy_ridge": 1e-06,
+    "force_ridge": 1e-06
+  },
+  {
+    "molecule": "ethanol",
+    "seed": 1,
+    "angular": true,
+    "features": 504,
+    "energy_mae": 0.4473538531209488,
+    "force_mae": 3.864810189727734,
+    "cosine": 0.9566296592498604,
+    "energy_ridge": 1e-06,
+    "force_ridge": 1e-06
+  },
+  {
+    "molecule": "ethanol",
+    "seed": 2,
+    "angular": true,
+    "features": 504,
+    "energy_mae": 0.4456661604488036,
+    "force_mae": 3.8668332075875833,
+    "cosine": 0.9566734826678013,
+    "energy_ridge": 1e-06,
+    "force_ridge": 1e-06
+  },
+  {
+    "molecule": "ethanol",
+    "seed": 3,
+    "angular": true,
+    "features": 504,
+    "energy_mae": 0.4421990026282001,
+    "force_mae": 3.8620985032898885,
+    "cosine": 0.9567980833882664,
+    "energy_ridge": 1e-06,
+    "force_ridge": 1e-06
+  },
+  {
+    "molecule": "ethanol",
+    "seed": 4,
+    "angular": true,
+    "features": 504,
+    "energy_mae": 0.4357316454629763,
+    "force_mae": 3.859550736902703,
+    "cosine": 0.9570002703216496,
+    "energy_ridge": 1e-06,
+    "force_ridge": 1e-06
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 1,
+    "angular": false,
+    "features": 72,
+    "energy_mae": 4.336917519659154,
+    "force_mae": 11.630131736312324,
+    "cosine": 0.7488038129893623,
+    "energy_ridge": 0.0001,
+    "force_ridge": 1e-06
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 2,
+    "angular": false,
+    "features": 72,
+    "energy_mae": 4.334308547093068,
+    "force_mae": 11.631756672869185,
+    "cosine": 0.7488914234337488,
+    "energy_ridge": 0.0001,
+    "force_ridge": 1e-06
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 3,
+    "angular": false,
+    "features": 72,
+    "energy_mae": 4.323729508623306,
+    "force_mae": 11.620129515147026,
+    "cosine": 0.7491281650056827,
+    "energy_ridge": 1e-06,
+    "force_ridge": 1e-06
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 4,
+    "angular": false,
+    "features": 72,
+    "energy_mae": 4.3247229242935425,
+    "force_mae": 11.626684737302035,
+    "cosine": 0.7487571464244472,
+    "energy_ridge": 1e-06,
+    "force_ridge": 1e-06
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 1,
+    "angular": true,
+    "features": 504,
+    "energy_mae": 2.421390821823443,
+    "force_mae": 5.92904090108584,
+    "cosine": 0.934452211040857,
+    "energy_ridge": 0.0001,
+    "force_ridge": 1e-06
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 2,
+    "angular": true,
+    "features": 504,
+    "energy_mae": 2.1593328472077267,
+    "force_mae": 5.92940113835429,
+    "cosine": 0.9342931172122446,
+    "energy_ridge": 1e-06,
+    "force_ridge": 1e-06
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 3,
+    "angular": true,
+    "features": 504,
+    "energy_mae": 2.292940760715108,
+    "force_mae": 5.930775630169486,
+    "cosine": 0.9341344340727252,
+    "energy_ridge": 1e-06,
+    "force_ridge": 1e-06
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 4,
+    "angular": true,
+    "features": 504,
+    "energy_mae": 2.227223726003664,
+    "force_mae": 5.937058551450223,
+    "cosine": 0.9342859980582542,
+    "energy_ridge": 1e-06,
+    "force_ridge": 1e-06
+  }
+]

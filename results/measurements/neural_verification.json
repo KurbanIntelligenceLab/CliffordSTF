@@ -1,0 +1,146 @@
+[
+  {
+    "molecule": "ethanol",
+    "seed": 1,
+    "scores": {
+      "energy_mae": 2.3969254212118396,
+      "force_mae": 17.252255323196994,
+      "cosine": 0.5715998089363094,
+      "energy_rmse": 3.1067813419196995,
+      "force_rmse": 23.789407958102164
+    },
+    "branch_parameter_changes": {
+      "_model.edge_embed.stf2_net.0.weight": 0.8972484469413757,
+      "_model.edge_embed.stf2_net.0.bias": 0.052771709859371185,
+      "_model.edge_embed.stf2_net.2.weight": 0.6851900815963745,
+      "_model.edge_embed.stf2_net.2.bias": 0.049041666090488434
+    },
+    "best_sha256": "94dc5244a8c5d38a7dd80e9f44a184a702258a7595cd0a58d0b7cd66faaa964a"
+  },
+  {
+    "molecule": "ethanol",
+    "seed": 2,
+    "scores": {
+      "energy_mae": 3.2245996504082286,
+      "force_mae": 19.842037636171526,
+      "cosine": 0.10159600974768118,
+      "energy_rmse": 4.223561051611427,
+      "force_rmse": 27.043656296240265
+    },
+    "branch_parameter_changes": {
+      "_model.edge_embed.stf2_net.0.weight": 0.7469370365142822,
+      "_model.edge_embed.stf2_net.0.bias": 0.04561832547187805,
+      "_model.edge_embed.stf2_net.2.weight": 0.6036863327026367,
+      "_model.edge_embed.stf2_net.2.bias": 0.04152077063918114
+    },
+    "best_sha256": "a6779b2ada3083f21992e01e513e2211aa5f5c63c9be9b56a52b1583d08c7b11"
+  },
+  {
+    "molecule": "ethanol",
+    "seed": 3,
+    "scores": {
+      "energy_mae": 2.6212178786294533,
+      "force_mae": 18.17559972079198,
+      "cosine": 0.5007678074489995,
+      "energy_rmse": 3.2516980363985035,
+      "force_rmse": 24.950396306904864
+    },
+    "branch_parameter_changes": {
+      "_model.edge_embed.stf2_net.0.weight": 0.6780657172203064,
+      "_model.edge_embed.stf2_net.0.bias": 0.05121789500117302,
+      "_model.edge_embed.stf2_net.2.weight": 0.6507411599159241,
+      "_model.edge_embed.stf2_net.2.bias": 0.05199623852968216
+    },
+    "best_sha256": "0902a1546f43a50ca945c099bef29cbde2758c426319b3354ceed2b782b139e2"
+  },
+  {
+    "molecule": "ethanol",
+    "seed": 4,
+    "scores": {
+      "energy_mae": 2.476866068939824,
+      "force_mae": 18.652117518765206,
+      "cosine": 0.5556965161344003,
+      "energy_rmse": 3.1549210540244887,
+      "force_rmse": 25.753251844409565
+    },
+    "branch_parameter_changes": {
+      "_model.edge_embed.stf2_net.0.weight": 1.1309607028961182,
+      "_model.edge_embed.stf2_net.0.bias": 0.07490017265081406,
+      "_model.edge_embed.stf2_net.2.weight": 0.9313536882400513,
+      "_model.edge_embed.stf2_net.2.bias": 0.08135882765054703
+    },
+    "best_sha256": "77012a3cc054b82b96915ba0e0059a38120892d7cb4fc5a107b394882bab1add"
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 1,
+    "scores": {
+      "energy_mae": 8.2289922639149,
+      "force_mae": 21.71767365384733,
+      "cosine": 0.1164629003941973,
+      "energy_rmse": 10.472192344818003,
+      "force_rmse": 29.2181023498214
+    },
+    "branch_parameter_changes": {
+      "_model.edge_embed.stf2_net.0.weight": 0.7106649875640869,
+      "_model.edge_embed.stf2_net.0.bias": 0.035667575895786285,
+      "_model.edge_embed.stf2_net.2.weight": 0.571790874004364,
+      "_model.edge_embed.stf2_net.2.bias": 0.03755531832575798
+    },
+    "best_sha256": "ce533a2d2093726148c7975aba79094081c867d43836801c6e56be576d9b3a63"
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 2,
+    "scores": {
+      "energy_mae": 5.095560769708362,
+      "force_mae": 17.744879144345916,
+      "cosine": 0.6672542109043229,
+      "energy_rmse": 6.339330690466979,
+      "force_rmse": 24.68226497021799
+    },
+    "branch_parameter_changes": {
+      "_model.edge_embed.stf2_net.0.weight": 0.5075684785842896,
+      "_model.edge_embed.stf2_net.0.bias": 0.038506194949150085,
+      "_model.edge_embed.stf2_net.2.weight": 0.4934966564178467,
+      "_model.edge_embed.stf2_net.2.bias": 0.0366465225815773
+    },
+    "best_sha256": "43add3538b99e5f7cdc86d0d20c40d7b3e8bd0f39982012677f3d80bce36a8f7"
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 3,
+    "scores": {
+      "energy_mae": 6.979220675898366,
+      "force_mae": 21.719226100145285,
+      "cosine": 0.12668289275013403,
+      "energy_rmse": 8.37393143772489,
+      "force_rmse": 29.23656445165372
+    },
+    "branch_parameter_changes": {
+      "_model.edge_embed.stf2_net.0.weight": 0.5483699440956116,
+      "_model.edge_embed.stf2_net.0.bias": 0.04273359477519989,
+      "_model.edge_embed.stf2_net.2.weight": 0.4568779766559601,
+      "_model.edge_embed.stf2_net.2.bias": 0.037089910358190536
+    },
+    "best_sha256": "18d2a8deab395e836238b4ad0e2b600865ae22697f048df093c6f7de74afe3ea"
+  },
+  {
+    "molecule": "aspirin",
+    "seed": 4,
+    "scores": {
+      "energy_mae": 7.651314671422937,
+      "force_mae": 21.80177944195275,
+      "cosine": 0.07654847188503905,
+      "energy_rmse": 9.412179521254357,
+      "force_rmse": 29.345599696153947
+    },
+    "branch_parameter_changes": {
+      "_model.edge_embed.stf2_net.0.weight": 0.5849214792251587,
+      "_model.edge_embed.stf2_net.0.bias": 0.060133546590805054,
+      "_model.edge_embed.stf2_net.2.weight": 0.5919427275657654,
+      "_model.edge_embed.stf2_net.2.bias": 0.059345073997974396
+    },
+    "best_sha256": "cb349027d90e890b3f9ab83874ba131c673ff6dbb5c266a1076416bfd610c0c0"
+  }
+]

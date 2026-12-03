@@ -1,0 +1,35 @@
+{
+  "manuscript": "ESI Table S9 and main computational-cost comparison",
+  "units": {
+    "step_time": "seconds",
+    "throughput": "samples/second",
+    "peak_gpu_memory_mb": "MiB"
+  },
+  "measurements": [
+    {
+      "model": "clifford_stf_full",
+      "params": 1056534,
+      "forward_mean": 2.59224233306013,
+      "forward_std": 0.0183011735712126,
+      "backward_mean": 5.09826663018515,
+      "backward_std": 0.0909332445787367,
+      "train_mean": 7.76624407608372,
+      "train_std": 0.108272866195052,
+      "infer_mean": 0.352088424687584,
+      "infer_std": 0.00109724115633162,
+      "peak_gpu_memory_mb": 2828.31884765625,
+      "train_samples_per_sec": 115.88613378397,
+      "infer_samples_per_sec": 284.019561531261,
+      "dataset": "md17",
+      "molecule": "aspirin",
+      "task": "energy_forces",
+      "device": "cuda",
+      "n_train": 900,
+      "n_val": 100,
+      "batch_size": 32,
+      "n_warmup": 10,
+      "n_timed": 20,
+      "timestamp": "2026-05-02T06:58:34.077910"
+    }
+  ]
+}

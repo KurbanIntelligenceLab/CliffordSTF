@@ -1,0 +1,37 @@
+{
+  "frozen_readouts": {
+    "records": [
+      "conservative_readouts/fits/*.json",
+      "conservative_readouts/splits.npz",
+      "conservative_readouts/scores.json"
+    ],
+    "command": "python experiments/molecular/score_readouts.py MOLECULE TRAJECTORY [--set expanded]",
+    "settings": "Molecule, arm and partition in each coefficient record"
+  },
+  "molecular_confirmation": {
+    "records": [
+      "measurements/*.json"
+    ],
+    "sources": [
+      "experiments/molecular/fit_readouts.py",
+      "experiments/molecular/evaluate_edge_tensor_connection.py",
+      "experiments/molecular/conservative_energy_dynamics.py"
+    ]
+  },
+  "architecture_and_controls": {
+    "records": [
+      "diagnostics/*.json"
+    ],
+    "sources": [
+      "experiments/molecular/compare_force_architectures.py",
+      "experiments/molecular/clebsch_gordan_verification.py",
+      "experiments/molecular/direct_force_dynamics.py"
+    ]
+  },
+  "historical_benchmarks": {
+    "records": [
+      "benchmarks/*.json"
+    ],
+    "settings": "Original recorded training and model fields in source_results.json"
+  }
+}

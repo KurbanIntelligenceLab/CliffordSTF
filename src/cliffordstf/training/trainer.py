@@ -1,4 +1,20 @@
-"""Training entrypoint and main loop for energy + forces models."""
+"""Training entrypoint and main loop for energy + forces models.
+
+The loop:
+  - constructs the model via :func:`cliffordstf.models.build_model`,
+  - resolves the device, the optimizer, the scheduler, and (optionally) the
+    EMA shadow held inside the wrapper,
+  - resumes from a previous ``ckpt_last.pth`` if one exists,
+  - iterates training and validation epochs with optional AMP, gradient
+    accumulation, and early stopping,
+  - writes a resumable ``ckpt_last.pth`` every epoch and a best-on-val
+    ``ckpt_best_val.pth`` whenever the primary metric improves,
+  - calls :func:`cliffordstf.training.checkpointing.wait_for_checkpoint` so
+    the last async write completes before returning.
+
+The trainer expects ``loaders`` to be a dict with at least ``"train"`` and
+``"val"`` keys, optionally ``"test"``.
+"""
 
 from __future__ import annotations
 
@@ -31,7 +47,7 @@ if TYPE_CHECKING:
     from cliffordstf.domain import ModelFactory
 
     class _Loader(Iterable[Any], Sized, Protocol):
-        """Data loader protocol."""
+        """Anything that quacks like a torch DataLoader."""
 
     class _EmaModule(Protocol):
         def init_ema(self) -> None: ...
@@ -47,7 +63,17 @@ PRIMARY_METRIC = "energy_mae"
 
 
 def _monitor_value(val_metrics: dict, cfg: object) -> float:
-    """Value used for early-stopping, best-checkpoint, and plateau LR."""
+    """Value used for early-stopping, best-checkpoint, and plateau LR.
+
+    ``cfg.training.monitor_metric`` selects it (default ``"energy_mae"`` for
+    backward compatibility):
+      * ``"energy_mae"`` — energy MAE only (legacy).
+      * ``"force_mae"`` — force MAE only.
+      * ``"combined"`` — ``energy_weight*energy_mae + force_weight*force_mae``
+        using the dataset loss weights; the right monitor when forces are the
+        scientific target (energy alone plateaus in ~1 epoch on E0-referenced
+        data and would early-stop before forces converge).
+    """
     try:
         mode = cfg.training.get("monitor_metric", "energy_mae")  # type: ignore[attr-defined]
     except Exception:
@@ -78,7 +104,17 @@ def build_output_dirs(
     cfg: DictConfig,
     extra_parts: tuple[str, ...] = (),
 ) -> tuple[Path, Path, Path]:
-    """Create and return ``(base_dir, model_dir, logs_dir)``."""
+    """Create and return ``(base_dir, model_dir, logs_dir)``.
+
+    Layout::
+
+        {output_root}/{model_name}/{dataset_name}/{target_or_task}/{seed}/{extra_parts...}/
+            models/
+            logs/
+
+    ``extra_parts`` carries dataset-specific path segments (e.g. MD17's
+    ``(molecule, foldN)``) so per-fold runs don't clobber each other.
+    """
     target = cfg.dataset.get("target_name", cfg.dataset.get("task_type", "default"))
     base_dir = Path(
         cfg.get("output_root", "outputs"),
@@ -113,7 +149,27 @@ def train_one_run(
     extra_parts: tuple[str, ...] = (),
     model_extras: Mapping[str, ModelFactory] | None = None,
 ) -> dict[str, Any]:
-    """Train ``cfg.model`` for ``cfg.training.epochs`` epochs and return logs."""
+    """Train ``cfg.model`` for ``cfg.training.epochs`` epochs and return logs.
+
+    Reads:
+        ``cfg.training.epochs`` (required).
+        ``cfg.training.grad_clip`` (optional float).
+        ``cfg.training.grad_accum_steps`` (default 1).
+        ``cfg.training.val_every`` (default 1).
+        ``cfg.training.amp`` (default ``False``) - enables CUDA AMP.
+        ``cfg.training.amp_dtype`` (``"bfloat16"`` or ``"float16"``).
+        ``cfg.training.early_stopping.patience`` (default 0 = disabled).
+        ``cfg.logging.print_every`` (default 1).
+
+    Args:
+        runtime_stats: Optional dataset-time statistics (e.g. z-score
+            ``mean`` / ``std``) forwarded to :func:`evaluate_epoch` so
+            that scalar metrics are reported in physical units.
+        extra_parts: Path segments appended to ``build_output_dirs`` so
+            per-fold runs don't share an experiment directory.
+        model_extras: Optional plug-in catalog merged on top of the
+            in-tree ``AVAILABLE_MODELS`` for this training run.
+    """
     _, model_dir, logs_dir = build_output_dirs(cfg, extra_parts)
 
     model = build_model(cfg.model.name, cfg, extras=model_extras).to(device)
@@ -244,7 +300,8 @@ def train_one_run(
                 best_val = val_primary
                 best_epoch = epoch
                 es_counter = 0
-
+                # Save the EMA weights (what val was measured with) so a later
+                # standalone re-eval of ckpt_best_val.pth reproduces val metrics.
                 if hasattr(model, "apply_ema"):
                     cast("_EmaModule", model).apply_ema()
                 try:
@@ -305,9 +362,7 @@ def train_one_run(
         save_logs(logs_dir / "logs.json", logs, cfg=cfg)
 
         if run_val and es_patience > 0 and es_counter >= es_patience:
-            tqdm.write(
-                f"Early stopping at epoch {epoch} (no improvement for {es_patience} epochs)"
-            )
+            tqdm.write(f"Early stopping at epoch {epoch} (no improvement for {es_patience} epochs)")
             break
 
     wait_for_checkpoint()
@@ -320,7 +375,6 @@ def train_one_run(
     if "test" in loaders:
         if device.type == "cuda":
             import gc as _gc
-
             _gc.collect()
             torch.cuda.empty_cache()
         if hasattr(model, "apply_ema"):

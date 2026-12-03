@@ -1,3 +1,5 @@
+# CliffordSTF-Full ~1.06M config
+# STF₂+STF₃ (20D) + Hodge dual forces + learned adaptive routing + cross-track
 model:
   name: clifford_stf_full
   interface: data_wrapper
@@ -14,6 +16,11 @@ model:
   use_adaptive_routing: true
   routing_mode: "learned"
   use_cross_track: true
+  # Disabled based on ablation
   use_self_interaction: false
   use_gp_readout: false
+  # Opt in to compiled many-body blocks for direct-force training.
   use_compile: false
+  compile_mode: stf_blocks
+  norm_eps: 1.0e-8
+  energy_readout_divisor: 1.0

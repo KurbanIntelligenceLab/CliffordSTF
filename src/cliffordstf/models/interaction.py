@@ -1,8 +1,20 @@
-"""CliffordSTF Message Passing - Dual-Track Architecture."""
+"""CliffordSTF Message Passing - Dual-Track Architecture.
+
+Extends ``_algebra/interaction.py`` with:
+  - STF_2 / STF_3 tracks propagating as equivariant features through MP.
+  - Hodge dual force readout (grade-1 + *grade-2).
+  - Per-edge STF_2 force decomposition (L=2 (x) L=1 -> L=1).
+  - Environment-adaptive angular momentum routing.
+  - Cross-track coupling via equivariant bilinear products only.
+
+Backward compatible: ``stf_mode="none"`` + ``use_hodge_forces=False`` recovers
+the original Clifford model.
+"""
 
 from __future__ import annotations
 
 import logging
+import math
 from typing import cast
 
 import torch
@@ -47,7 +59,11 @@ _logger = logging.getLogger(__name__)
 
 
 class CliffordSTFEdgeEmbedding(nn.Module):
-    """Edge features with equivariant L=2 STF_2 track."""
+    """Edge features with equivariant L=2 STF_2 track.
+
+    Clifford track holds the original grade-(0, 1) multivectors. The STF_2 track
+    holds ``direction (x) direction`` as a proper L=2 equivariant feature.
+    """
 
     def __init__(
         self,
@@ -94,9 +110,7 @@ class CliffordSTFEdgeEmbedding(nn.Module):
             l2 = compute_l2_features(direction)
             s_xx, s_xy, s_xz, s_yy, s_yz = l2.unbind(-1)
             s_zz = -s_xx - s_yy
-            l2_norm_sq = (
-                s_xx**2 + s_yy**2 + s_zz**2 + 2.0 * (s_xy**2 + s_xz**2 + s_yz**2)
-            )
+            l2_norm_sq = s_xx**2 + s_yy**2 + s_zz**2 + 2.0 * (s_xy**2 + s_xz**2 + s_yz**2)
             l2_norm = torch.sqrt(l2_norm_sq.unsqueeze(-1) + 1e-8)
             feat = torch.cat([rbf, l2_norm], dim=-1)
         else:
@@ -125,7 +139,10 @@ class CliffordSTFEdgeEmbedding(nn.Module):
 
 
 class CliffordSTFAtomEmbedding(nn.Module):
-    """Atomic numbers -> scalar-only augmented multivectors."""
+    """Atomic numbers -> scalar-only augmented multivectors.
+
+    STF tracks initialised to small noise (not zeros) for gradient flow.
+    """
 
     def __init__(
         self,
@@ -160,7 +177,16 @@ class CliffordSTFAtomEmbedding(nn.Module):
 
 
 class AdaptiveRouting(nn.Module):
-    """Per-atom angular momentum routing."""
+    """Per-atom angular momentum routing.
+
+    Modes:
+        ``"none"``: all atoms use full augmented features.
+        ``"static"``: atom-type lookup (H/C/N/O -> low, metals -> high).
+        ``"learned"``: MLP from invariant local descriptors.
+
+    Output: per-atom soft gate in ``[0, 1]`` for each STF track. Applied as a
+    multiplicative mask (``torch.compile``-friendly).
+    """
 
     def __init__(
         self,
@@ -172,9 +198,7 @@ class AdaptiveRouting(nn.Module):
         super().__init__()
         self.mode = mode
         self.stf_mode = stf_mode
-        self.n_tracks = (
-            1 + (1 if stf_mode != "none" else 0) + (1 if stf_mode == "stf2+stf3" else 0)
-        )
+        self.n_tracks = 1 + (1 if stf_mode != "none" else 0) + (1 if stf_mode == "stf2+stf3" else 0)
 
         if mode == "static":
             n_gates = self.n_tracks - 1
@@ -225,8 +249,15 @@ class AdaptiveRouting(nn.Module):
         pos: torch.Tensor,
         edge_index: torch.Tensor,
         dist: torch.Tensor,
+        direction: torch.Tensor | None = None,
     ) -> torch.Tensor:
-        """Compute layer-independent portion of invariant descriptors."""
+        """Compute layer-independent portion of invariant descriptors.
+
+        These terms depend only on positions / edges / distances, not on the
+        per-layer features ``h``. Caching them and calling
+        :meth:`combine_with_g0` inside the interaction loop avoids recomputing
+        three scatter ops per layer.
+        """
         src, dst = edge_index
         n = pos.shape[0]
 
@@ -246,7 +277,8 @@ class AdaptiveRouting(nn.Module):
             scatter(dist, dst, dim=0, dim_size=n, reduce="mean"),
         ).unsqueeze(-1)
 
-        direction = (pos[src] - pos[dst]) / (dist.unsqueeze(-1) + 1e-8)
+        if direction is None:
+            direction = (pos[src] - pos[dst]) / (dist.unsqueeze(-1) + 1e-8)
         mean_dir = cast(
             torch.Tensor,
             scatter(direction, dst, dim=0, dim_size=n, reduce="mean"),
@@ -262,9 +294,9 @@ class AdaptiveRouting(nn.Module):
         h: torch.Tensor,
     ) -> torch.Tensor:
         """Append per-layer ``g0_norm`` to cached geometric invariants."""
-        g0_norm = torch.sqrt(
-            torch.sum(h[..., 0] ** 2, dim=-1, keepdim=True) + 1e-8
-        ).mean(dim=-1, keepdim=True)
+        g0_norm = torch.sqrt(torch.sum(h[..., 0] ** 2, dim=-1, keepdim=True) + 1e-8).mean(
+            dim=-1, keepdim=True
+        )
         return torch.cat([geometric_invariants, g0_norm], dim=-1)
 
     def compute_invariant_descriptors(
@@ -275,13 +307,24 @@ class AdaptiveRouting(nn.Module):
         h: torch.Tensor,
         batch_size: int,
     ) -> torch.Tensor:
-        """Compute per-atom invariant descriptors for learned routing."""
+        """Compute per-atom invariant descriptors for learned routing.
+
+        Kept for backward compatibility. Prefer
+        :meth:`precompute_geometric_invariants` + :meth:`combine_with_g0` in
+        hot paths.
+        """
         geom = self.precompute_geometric_invariants(pos, edge_index, dist)
         return self.combine_with_g0(geom, h)
 
 
 class CliffordSTFMessageFunction(nn.Module):
-    """Dual-track message with GP on Clifford + bilinear on STF tracks."""
+    """Dual-track message with GP on Clifford + bilinear on STF tracks.
+
+    Clifford track is the original (GP dispatch + attention/gating). STF_2 track
+    is generated from grade-1 x edge direction (L=1 (x) L=1 -> L=2) and
+    propagated from sender STF_2 via scalar modulation. Cross-track contraction
+    STF_2 (x) grade-1 -> grade-1 feeds back into the Clifford message.
+    """
 
     def __init__(
         self,
@@ -294,6 +337,8 @@ class CliffordSTFMessageFunction(nn.Module):
         n_heads: int = 4,
         stf_mode: str = "stf2",
         use_cross_track: bool = True,
+        use_edge_qv: bool = False,
+        use_edge_stf2: bool = False,
     ) -> None:
         super().__init__()
         self.alg = CliffordSTFAlgebra()
@@ -303,6 +348,10 @@ class CliffordSTFMessageFunction(nn.Module):
         self.use_attention = use_attention
         self.stf_mode = stf_mode
         self.use_cross_track = use_cross_track
+        self.use_edge_qv = use_edge_qv
+        if use_edge_stf2 and stf_mode == "none":
+            raise ValueError("The rank-two edge message requires an STF node track")
+        self.use_edge_stf2 = use_edge_stf2
 
         self.pre_edge = CliffordLinear(
             n_channels, n_channels, bias=False, active_grades=edge_grades
@@ -344,8 +393,8 @@ class CliffordSTFMessageFunction(nn.Module):
 
     def forward(
         self,
-        h_j: torch.Tensor,
-        h_i: torch.Tensor,
+        h: torch.Tensor,
+        src: torch.Tensor,
         edge_mv: torch.Tensor,
         dist: torch.Tensor,
         direction: torch.Tensor,
@@ -353,19 +402,15 @@ class CliffordSTFMessageFunction(nn.Module):
         n_nodes: int,
         rbf_feats: torch.Tensor | None = None,
     ) -> torch.Tensor:
-        h_j_cl = h_j[..., :CL_DIM]
-        h_i_cl = h_i[..., :CL_DIM]
+        h_cl = h[..., :CL_DIM]
+        h_j_cl = h_cl[src]
         edge_cl = edge_mv[..., :CL_DIM]
 
         e = self.pre_edge(edge_cl)
-        gp_he = self.alg.dispatch_gp(
-            h_j_cl, e, self.node_input_grades, self.edge_grades
-        )
-        gp_eh = self.alg.dispatch_gp(
-            e, h_j_cl, self.edge_grades, self.node_input_grades
-        )
+        gp_he = self.alg.dispatch_gp(h_j_cl, e, self.node_input_grades, self.edge_grades)
+        gp_eh = self.alg.dispatch_gp(e, h_j_cl, self.edge_grades, self.node_input_grades)
 
-        skip_s = self.skip(h_j_cl[..., 0])
+        skip_s = self.skip(h_cl[..., 0])[src]
         skip_mv = make_scalar_mv(skip_s)
 
         msg_cl = (
@@ -374,19 +419,24 @@ class CliffordSTFMessageFunction(nn.Module):
             + skip_mv
         )
 
-        if self.stf_mode != "none" and self.use_cross_track:
-            h_j_s2 = h_j[..., CL_DIM : CL_DIM + STF2_DIM]
-            h_j_vec = h_j_cl[..., 1:4]
+        if self.use_edge_qv:
+            axis = direction.unsqueeze(-2)
+            vector = h_j_cl[..., 1:4]
+            projected = axis * (axis * vector).sum(dim=-1, keepdim=True) - vector / 3
+            msg_cl = torch.cat((msg_cl[..., :1], msg_cl[..., 1:4] + projected, msg_cl[..., 4:]), dim=-1)
 
-            cross_vec = contract_stf2_vec(h_j_s2, h_j_vec)
+        if self.stf_mode != "none" and self.use_cross_track:
+            h_s2 = h[..., CL_DIM : CL_DIM + STF2_DIM]
+
+            cross_vec = contract_stf2_vec(h_s2, h_cl[..., 1:4])
             cross_vec = self.cross_proj(cross_vec.transpose(-1, -2)).transpose(-1, -2)
 
-            msg_cl[..., 1:4] = msg_cl[..., 1:4] + cross_vec
+            msg_cl[..., 1:4] = msg_cl[..., 1:4] + cross_vec[src]
 
         if self.use_attention:
             attn = cast(
                 torch.Tensor,
-                self.attention(h_i_cl[..., 0], h_j_cl[..., 0], dist, dst, n_nodes),
+                self.attention(h_cl[..., 0][dst], h_j_cl[..., 0], dist, dst, n_nodes),
             )
             msg_cl = msg_cl * attn
         else:
@@ -400,7 +450,7 @@ class CliffordSTFMessageFunction(nn.Module):
             "rbf_feats required when stf_mode != 'none'. "
             "Pass pre-computed RBF features from the interaction block."
         )
-        h_j_s2 = h_j[..., CL_DIM : CL_DIM + STF2_DIM]
+        h_s2 = h[..., CL_DIM : CL_DIM + STF2_DIM]
 
         h_j_vec = h_j_cl[..., 1:4]
         dir_exp = direction.unsqueeze(-2).expand_as(h_j_vec)
@@ -409,23 +459,20 @@ class CliffordSTFMessageFunction(nn.Module):
         rbf_w = self.stf2_radial(rbf_feats)
 
         s2_gen_proj = torch.einsum("oc,...ci->...oi", self.stf2_proj_gen.weight, s2_gen)
-        s2_send_proj = torch.einsum(
-            "oc,...ci->...oi", self.stf2_proj_sender.weight, h_j_s2
-        )
+        s2_send_proj = torch.einsum("oc,...ci->...oi", self.stf2_proj_sender.weight, h_s2)[src]
         msg_s2 = (s2_gen_proj + s2_send_proj) * rbf_w.unsqueeze(-1)
+        if self.use_edge_stf2:
+            # The embedding already applies a learned radial weight and cutoff.
+            msg_s2 = msg_s2 + edge_mv[..., CL_DIM : CL_DIM + STF2_DIM]
 
         parts = [msg_cl, msg_s2]
 
         if self.stf_mode == "stf2+stf3":
-            h_j_s3 = h_j[..., CL_DIM + STF2_DIM :]
+            h_s3 = h[..., CL_DIM + STF2_DIM :]
 
-            s3_gen = compute_stf3_product(h_j_s2, dir_exp)
-            s3_gen_proj = torch.einsum(
-                "oc,...ci->...oi", self.stf3_proj_gen.weight, s3_gen
-            )
-            s3_send_proj = torch.einsum(
-                "oc,...ci->...oi", self.stf3_proj_sender.weight, h_j_s3
-            )
+            s3_gen = compute_stf3_product(h_s2[src], dir_exp)
+            s3_gen_proj = torch.einsum("oc,...ci->...oi", self.stf3_proj_gen.weight, s3_gen)
+            s3_send_proj = torch.einsum("oc,...ci->...oi", self.stf3_proj_sender.weight, h_s3)[src]
             msg_s3 = (s3_gen_proj + s3_send_proj) * rbf_w.unsqueeze(-1)
             parts.append(msg_s3)
 
@@ -433,7 +480,12 @@ class CliffordSTFMessageFunction(nn.Module):
 
 
 class CliffordSTFMultiBodyInteraction(nn.Module):
-    """Multi-body with STF generation from iterated products."""
+    """Multi-body with STF generation from iterated products.
+
+    2-body: ``W2 . agg``.
+    3-body: ``GP(agg, agg)`` on Clifford + STF_2 from grade-1 x grade-1.
+    4-body: ``GP(3body, agg)`` + STF_3 from STF_2 x grade-1.
+    """
 
     def __init__(
         self,
@@ -480,18 +532,14 @@ class CliffordSTFMultiBodyInteraction(nn.Module):
                 three_body = three_body_cl
             else:
                 agg_cl = agg
-                three_body = self.alg.augmented_product(
-                    agg, agg, stf_mode=self.stf_mode
-                )
+                three_body = self.alg.augmented_product(agg, agg, stf_mode=self.stf_mode)
             out = out + self.w3(three_body)
 
             if self.max_body_order >= 4:
                 if self.stf_mode == "none":
                     four_body = self.alg.geometric_product(three_body, agg_cl)
                 else:
-                    four_body = self.alg.augmented_product(
-                        three_body, agg, stf_mode=self.stf_mode
-                    )
+                    four_body = self.alg.augmented_product(three_body, agg, stf_mode=self.stf_mode)
                 out = out + self.w4(four_body)
 
         return out
@@ -534,6 +582,7 @@ class CliffordSTFUpdateFunction(nn.Module):
         output_grades: tuple[int, ...],
         use_self_interaction: bool = True,
         stf_mode: str = "stf2",
+        norm_eps: float = 1e-8,
     ) -> None:
         super().__init__()
         self.use_self_interaction = use_self_interaction
@@ -562,6 +611,7 @@ class CliffordSTFUpdateFunction(nn.Module):
         self.norm = CliffordSTFNorm(
             n_channels,
             active_grades=output_grades,
+            eps=norm_eps,
             stf_mode=stf_mode,
         )
 
@@ -604,6 +654,9 @@ class CliffordSTFInteractionBlock(nn.Module):
         n_heads: int = 4,
         stf_mode: str = "stf2",
         use_cross_track: bool = True,
+        use_edge_qv: bool = False,
+        norm_eps: float = 1e-8,
+        use_edge_stf2: bool = False,
     ) -> None:
         super().__init__()
         self.n_channels = n_channels
@@ -624,6 +677,8 @@ class CliffordSTFInteractionBlock(nn.Module):
             n_heads=n_heads,
             stf_mode=stf_mode,
             use_cross_track=use_cross_track,
+            use_edge_qv=use_edge_qv,
+            use_edge_stf2=use_edge_stf2,
         )
 
         union_grades = tuple(sorted(set(node_input_grades) | set(gp_out)))
@@ -640,6 +695,7 @@ class CliffordSTFInteractionBlock(nn.Module):
             input_grades=union_grades,
             output_grades=node_output_grades,
             use_self_interaction=use_self_interaction,
+            norm_eps=norm_eps,
             stf_mode=stf_mode,
         )
 
@@ -652,15 +708,13 @@ class CliffordSTFInteractionBlock(nn.Module):
         direction: torch.Tensor,
     ) -> torch.Tensor:
         src, dst = edge_index
-        h_j = h[src]
-        h_i = h[dst]
         n = h.shape[0]
 
         rbf_feats = self.shared_rbf(dist) if self.stf_mode != "none" else None
 
         messages = self.message_fn(
-            h_j,
-            h_i,
+            h,
+            src,
             edge_mv,
             dist,
             direction,
@@ -680,7 +734,20 @@ class CliffordSTFInteractionBlock(nn.Module):
 
 
 class CliffordSTFOutputBlock(nn.Module):
-    """Energy/force output with Hodge dual and STF_2 force decomposition."""
+    """Energy/force output with Hodge dual and STF_2 force decomposition.
+
+    Energy: grade-0 scalars + GP readout + STF_2 norm invariants + STF_3 norm
+    invariants.
+
+    Forces: grade-1 vectors + *grade-2 (Hodge dual) + per-edge STF_2 . r-hat
+    contraction.
+
+    If ``skip_clifford_output=True`` the Clifford-track contribution is removed
+    from both energy (no grade-0 scalars, no GP readout) and forces (no grade-1
+    vectors, no Hodge dual). Only STF invariants and the per-edge STF_2 force
+    decomposition drive the output. Requires ``stf_mode != 'none'`` because
+    otherwise the output head would have no inputs.
+    """
 
     def __init__(
         self,
@@ -710,9 +777,7 @@ class CliffordSTFOutputBlock(nn.Module):
             )
 
         energy_in = (
-            0
-            if skip_clifford_output
-            else (2 * n_channels if use_gp_readout else n_channels)
+            0 if skip_clifford_output else (2 * n_channels if use_gp_readout else n_channels)
         )
         if stf_mode != "none":
             energy_in += n_channels
@@ -819,8 +884,25 @@ class CliffordSTFOutputBlock(nn.Module):
         return energy, forces
 
 
+def edge_displacement(pos: torch.Tensor, edge_index: torch.Tensor, shift: torch.Tensor | None) -> torch.Tensor:
+    """Accumulate image offsets before rounding a short periodic bond to model precision."""
+    src, dst = edge_index
+    if shift is None:
+        return pos[dst] - pos[src]
+    coords = pos.to(torch.float64)
+    return (coords[dst] - coords[src] + shift).to(pos.dtype)
+
+
 class CliffordSTF(nn.Module):
-    """CliffordSTF GNN - Cl(3,0) + STF_2 + STF_3."""
+    """CliffordSTF GNN - Cl(3,0) + STF_2 + STF_3.
+
+    Ablation flags:
+        ``stf_mode``: ``"none"`` / ``"stf2"`` / ``"stf2+stf3"``.
+        ``use_hodge_forces``: grade-1 + *grade-2 force readout.
+        ``use_adaptive_routing``: per-atom L_max selection.
+        ``routing_mode``: ``"none"`` / ``"static"`` / ``"learned"``.
+        ``use_cross_track``: Clifford <-> STF bilinear coupling.
+    """
 
     def __init__(
         self,
@@ -847,10 +929,17 @@ class CliffordSTF(nn.Module):
         routing_mode: str = "none",
         use_cross_track: bool = True,
         skip_clifford_output: bool = False,
+        use_edge_qv: bool = False,
+        norm_eps: float = 1e-8,
+        energy_readout_divisor: float = 1.,
+        use_edge_stf2: bool = False,
     ) -> None:
         super().__init__()
         self.cutoff = cutoff
         self.max_neighbors = max_neighbors
+        if not math.isfinite(energy_readout_divisor) or energy_readout_divisor <= 0:
+            raise ValueError("energy_readout_divisor must be positive and finite")
+        self.energy_readout_divisor = energy_readout_divisor
         self.direct_forces = direct_forces
         self.n_channels = n_channels
         self.use_multiscale = use_multiscale
@@ -860,10 +949,10 @@ class CliffordSTF(nn.Module):
         self.use_adaptive_routing = use_adaptive_routing
         self.routing_mode = routing_mode
         self.skip_clifford_output = skip_clifford_output
+        if not math.isfinite(norm_eps) or norm_eps <= 0:
+            raise ValueError("norm_eps must be positive and finite")
 
-        self.atom_embed = CliffordSTFAtomEmbedding(
-            n_atom_types, n_channels, stf_mode=stf_mode
-        )
+        self.atom_embed = CliffordSTFAtomEmbedding(n_atom_types, n_channels, stf_mode=stf_mode)
         self.edge_embed = CliffordSTFEdgeEmbedding(
             n_rbf, n_channels, cutoff, use_l2=use_l2, stf_mode=stf_mode
         )
@@ -886,18 +975,18 @@ class CliffordSTF(nn.Module):
                     use_self_interaction=use_self_interaction,
                     max_body_order=max_body_order,
                     n_heads=n_heads,
+                    norm_eps=norm_eps,
                     stf_mode=stf_mode,
                     use_cross_track=use_cross_track,
+                    use_edge_qv=use_edge_qv,
+                    use_edge_stf2=use_edge_stf2,
                 )
             )
             node_grades = out_grades
 
         if use_multiscale:
             self.layer_readouts = nn.ModuleList(
-                [
-                    PerLayerEnergyReadout(n_channels, n_hidden_output)
-                    for _ in range(n_interactions)
-                ]
+                [PerLayerEnergyReadout(n_channels, n_hidden_output) for _ in range(n_interactions)]
             )
 
         self.output = CliffordSTFOutputBlock(
@@ -925,12 +1014,12 @@ class CliffordSTF(nn.Module):
         pos: torch.Tensor,
         edge_index: torch.Tensor,
         batch: torch.Tensor | None = None,
+        edge_shift: torch.Tensor | None = None,
     ) -> tuple[torch.Tensor, torch.Tensor]:
         if not self.direct_forces:
             pos = pos.clone().requires_grad_(True)
 
-        src, dst = edge_index
-        rel_pos = pos[dst] - pos[src]
+        rel_pos = edge_displacement(pos, edge_index, edge_shift)
         dist = torch.sqrt(torch.sum(rel_pos**2, dim=-1) + 1e-8)
         direction = rel_pos / (dist.unsqueeze(-1) + 1e-8)
 
@@ -944,7 +1033,7 @@ class CliffordSTF(nn.Module):
         geometric_invariants_cache: torch.Tensor | None = None
         if self.use_adaptive_routing and self.routing_mode == "learned":
             geometric_invariants_cache = self.router.precompute_geometric_invariants(
-                pos, edge_index, dist
+                pos, edge_index, dist, -direction
             )
 
         layer_energies: list[torch.Tensor] = []
@@ -963,18 +1052,17 @@ class CliffordSTF(nn.Module):
 
             if self.use_multiscale:
                 layer_energies.append(
-                    self.layer_readouts[i](
-                        h[..., :CL_DIM], batch, num_graphs=num_graphs
-                    )
+                    self.layer_readouts[i](h[..., :CL_DIM], batch, num_graphs=num_graphs)
                 )
 
-        energy, forces = self.output(
-            h, batch, edge_index, dist, direction, num_graphs=num_graphs
-        )
+        energy, forces = self.output(h, batch, edge_index, dist, direction, num_graphs=num_graphs)
 
         if self.use_multiscale and layer_energies:
             for le in layer_energies:
                 energy = energy + le
+
+        if self.energy_readout_divisor != 1.:
+            energy = energy / self.energy_readout_divisor
 
         if not self.direct_forces:
             forces = -torch.autograd.grad(
@@ -992,16 +1080,17 @@ class CliffordSTF(nn.Module):
         pos: torch.Tensor,
         edge_index: torch.Tensor,
         batch: torch.Tensor | None = None,
+        edge_shift: torch.Tensor | None = None,
     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         """Forward with DeNS denoising auxiliary loss."""
-        energy, forces = self.forward(atomic_numbers, pos, edge_index, batch)
+        energy, forces = self.forward(atomic_numbers, pos, edge_index, batch, edge_shift)
 
         dens_loss = torch.tensor(0.0, device=pos.device)
         if self.training and self.use_dens:
             noise = torch.randn_like(pos) * self.dens_noise_std
             pos_noisy = pos + noise
 
-            rel_pos_n = pos_noisy[edge_index[1]] - pos_noisy[edge_index[0]]
+            rel_pos_n = edge_displacement(pos_noisy, edge_index, edge_shift)
             dist_n = torch.sqrt(torch.sum(rel_pos_n**2, dim=-1) + 1e-8)
             direction_n = rel_pos_n / (dist_n.unsqueeze(-1) + 1e-8)
 

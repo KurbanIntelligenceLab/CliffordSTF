@@ -1,4 +1,9 @@
-"""Built-in dataset factories and the ``build_dataloaders`` resolver."""
+"""Built-in dataset factories and the ``build_dataloaders`` resolver.
+
+Mirrors ``cliffordstf.models``: no global registry, no decorators.
+Each factory is a plain function imported here and registered in
+``AVAILABLE_DATASETS`` via a frozen ``MappingProxyType``.
+"""
 
 from __future__ import annotations
 
@@ -28,9 +33,7 @@ class LoaderSet:
     val: PyGDataLoader
     test: PyGDataLoader | None = None
     extra_parts: tuple[str, ...] = ()
-    runtime_stats: Mapping[str, object] = field(
-        default_factory=lambda: MappingProxyType({})
-    )
+    runtime_stats: Mapping[str, object] = field(default_factory=lambda: MappingProxyType({}))
     fold: int = 0
     k_folds: int = 1
 
@@ -52,7 +55,17 @@ def build_dataloaders(
     *,
     extras: Mapping[str, DatasetFactory] | None = None,
 ) -> list[LoaderSet]:
-    """Build LoaderSets for ``cfg.dataset.name``; mirrors ``build_model``."""
+    """Build LoaderSets for ``cfg.dataset.name``; mirrors ``build_model``.
+
+    Args:
+        cfg: Resolved config. ``cfg.dataset.name`` selects the factory.
+        extras: Optional extra factories that override / extend
+            ``AVAILABLE_DATASETS`` for one call.
+
+    Returns:
+        One ``LoaderSet`` per training fold (single-element list for
+        non-cross-validated datasets).
+    """
     name = cfg.dataset.name
     catalog: dict[str, DatasetFactory] = {**AVAILABLE_DATASETS, **(extras or {})}
     if name not in catalog:

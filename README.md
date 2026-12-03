@@ -1,48 +1,47 @@
-# CliffordSTF
+# Geometric algebra meets Cartesian tensors: higher-order equivariance for interatomic potentials
 
-Geometric algebra meets Cartesian tensors: higher-order equivariance for interatomic potentials
+Can Polat<sup>a</sup>, Mustafa Kurban<sup>b,c</sup>, Erchin Serpedin<sup>a</sup>, and Hasan Kurban<sup>d</sup>
+
+<sup>a</sup> Department of Electrical and Computer Engineering, Texas A&M University, College Station, Texas, USA.<br>
+<sup>b</sup> Department of Electrical and Computer Engineering, Texas A&M University at Qatar, Doha, Qatar.<br>
+<sup>c</sup> Department of Prosthetics and Orthotics, Ankara University, Ankara, Turkey.<br>
+<sup>d</sup> College of Science and Engineering, Hamad Bin Khalifa University, Doha, Qatar.
 
 ## Abstract
 
-Clifford-algebra interatomic potentials use three-dimensional multivectors with scalar and vector angular channels (L = 0, 1). CliffordSTF adds symmetric traceless tensors of ranks two and three (L = 2, 3) through closed-form generation and contraction operations while retaining geometric-product message passing. On revised MD17, aggregate force cosine similarity increases from 0.051 to 0.507, a factor of 10.0, and force MAE decreases by 13.9% relative to CliffordIP. Force error is lower on all ten molecules; aggregate energy error is unchanged at the reported precision. Eleven variants plus the baseline show that the rank-2 edge descriptor supplies most of the directional improvement. OC20 results improve relaxed-energy and force prediction over CliffordIP, while OC22 results are mixed.
+Clifford-algebra interatomic potentials offer a compact equivariant representation, but their three-dimensional multivectors contain only scalar and vector angular channels (L=0,1), leaving higher-order channels absent. We investigate whether explicitly supplying these missing channels improves the accuracy of predicted force directions. We introduce CliffordSTF, which couples Clifford multivectors to symmetric traceless tensors of ranks two and three (L=2,3) through closed-form generation and contraction operations, extending their angular representation while retaining geometric-product message passing. The construction supplies explicit higher-order angular features without spherical-harmonic tensor products or Clebsch–Gordan tables. CliffordSTF increases aggregate force cosine similarity on revised MD17 by a factor of 10.0 and reduces force mean absolute error by 13.9% relative to the base model, with lower force error on all ten molecules and unchanged aggregate energy error at the reported precision. A separate comparison of molecular energies fitted at fixed coefficient count isolates a contribution from rank-two geometry. Replacing scalar neighbour counts with quadrupole angle correlations reduces mean force error by 12.8%. Together, these results show how a Clifford potential can carry higher angular orders and identify a concrete benefit of representing bond-angle geometry explicitly.
 
-The primary experiments use direct force predictions. The separate 1.9M- and 10M-parameter rMD17 experiments use energy-gradient forces and different training recipes. Their results should be read as a joint change in capacity and training settings.
+## Verify the results
 
-## Manuscript data
-
-Baseline accuracy values come from the [published CliffordIP study](https://doi.org/10.1038/s41524-026-02259-8). The larger-model comparison uses the published reference values identified in ESI Table S7. Published values and our measurements are separate fields in the files below.
-
-| Manuscript result | Data | Records and units |
-| --- | --- | --- |
-| Table 1: rMD17 energy and force MAE | [published_comparison.json](results/published_comparison.json) | `published_rmd17` and `cliffordstf_rmd17`; energy in eV, force in eV/Å; means over four seeds and aggregates over ten molecules |
-| Abstract and rMD17 force cosine | [rmd17_headline.json](results/rmd17_headline.json) | `rmd17_all_seed_aggregates_meV`: `C` is cosine, `E` is meV, `F` is meV/Å; relative improvements use unrounded errors |
-| Table 2 and ESI Table S2: ablations | [ablation_rmd17.json](results/ablation_rmd17.json) | Twelve records with `name`, `flags`, and `[mean, standard deviation]` pairs: `f` in meV/Å, `e` in meV, `c` dimensionless; four molecules averaged within each of six seeds |
-| Table 3 and ESI Tables S5 and S6: OC20 and OC22 | [published_comparison.json](results/published_comparison.json) | `published_oc`, `cliffordstf_oc`, and `columns`; energy in eV, force in eV/Å; all three OC20 seeds and all four OC22 seeds included |
-| ESI Tables S3 and S4: training and architecture settings | [source_results.json](results/source_results.json) | `sheets` benchmark rows contain `model_config` and `training_config`; larger-model settings are specified in ESI Section S15 |
-| ESI Tables S7 and S8 and Figure S1: larger rMD17 models and seed spread | [rmd17_multiseed.json](results/rmd17_multiseed.json) | `configurations.cliffordstf_1p9M`, `configurations.cliffordstf_10M`, `seeds`, and `published_table4_force_mae`; 80 evaluations, force MAE in kcal/mol/Å, force cosine and stopping epochs |
-| ESI Table S9: computational timing | [wallclock.json](results/wallclock.json) | `measurements`: per-model inference and training step means and standard deviations in seconds, batch size, parameter counts, and measurement settings |
-| Computational-cost memory comparison | [mem_bench_result.json](results/mem_bench_result.json) | `models` contains peak inference and training memory in MiB; hardware and batch settings are included |
-| ESI Tables S10 and S11: cross-track stability | [cross_track_stability.json](results/cross_track_stability.json) | `variants.stf_full`, `variants.stf_full_no_cross`, and `normalization_medians`; per-run energy MAE in meV, force cosine, loss ratios, and seed-mean energy errors |
-
-[source_results.json](results/source_results.json) also contains the per-seed primary benchmark and ablation records. Each sheet begins with its column names. The STF-only readout runs are in `sheets.NPJ_Ablation`. Model selection retains all seeds and completion statuses, including the early-diverging OC22 IS2RE run.
-
-Figure 1 describes the architecture, and ESI Table S1 gives analytical parity labels; neither represents measured data.
+Run `python3 experiments/verify_results.py` from a source checkout or extracted source distribution to verify the file hashes and reproduce the comparison from saved scores using only the Python standard library. To recalculate forces from coordinates and frozen coefficients, follow the [experiment instructions](experiments/README.md). The [results guide](results/README.md) describes the measurements, training partitions and controls.
 
 ## Installation
 
-Use Python 3.12:
+The package targets Python 3.12 and uses `uv` with the committed lock file:
 
 ```bash
 uv sync --frozen
 ```
 
-PyTorch Geometric extensions must match the installed PyTorch and accelerator versions. Published comparison results do not require baseline packages.
+The primary rMD17, OC20 and OC22 comparisons cite the [CliffordIP benchmark](https://doi.org/10.1038/s41524-026-02259-8). The release contains CliffordSTF measurements and the controls developed for this study.
+
+## Data access
+
+Download the original trajectories from [revised MD17](https://doi.org/10.6084/m9.figshare.12672038) and catalyst datasets from the [Open Catalyst Project](https://facebookresearch.github.io/fairchem/open-catalyst-project/). The release includes fitted conservative coefficients and frame indices. Neural training checkpoints are external. Set `dataset.data_root` to the downloaded data. The package exposes five dataset tasks:
+
+| Configuration | Data and task |
+| --- | --- |
+| `md17` | Revised MD17 molecular energies and forces |
+| `oc20_s2ef` | OC20 structure-to-energy-and-forces |
+| `oc20_is2re` | OC20 initial-structure-to-relaxed-energy |
+| `oc22_s2ef` | OC22 structure-to-energy-and-forces |
+| `oc22_is2re` | OC22 initial-structure-to-relaxed-energy |
+
+The loaders under `src/cliffordstf/data/` define the expected NPZ and LMDB layouts. The larger rMD17 runs also require the official split indices through `dataset.split_dir` and `dataset.split_id`.
 
 ## Training and evaluation
 
-Download the datasets separately and set `dataset.data_root`. Supported tasks are `md17`, `oc20_s2ef`, `oc20_is2re`, `oc22_s2ef`, and `oc22_is2re`. rMD17 expects `<data_root>/<molecule>/rmd17_<molecule>.npz`. OC20 and OC22 use LMDB splits under the data root.
-
-For a primary-protocol rMD17 run:
+A primary-protocol rMD17 run can be launched from the repository root with:
 
 ```bash
 uv run cliffordstf-train \
@@ -56,19 +55,15 @@ uv run cliffordstf-train \
   seed=1 output_root=outputs
 ```
 
-The primary rMD17 protocol uses a 900/100/1,000 train/validation/test split and seeds 1, 2, 3, and 4. OC20 uses seeds 1, 2, and 3; OC22 uses seeds 1, 2, 3, and 4. ESI Section S13 specifies the benchmark settings. The legacy trainer evaluates the best checkpoint on the test split after training and saves configuration snapshots, checkpoints, and metrics under `output_root`.
+Use the corresponding settings in SI Section S5 (Table S1) for OC20 and OC22 training and Section S10 (Table S7) for the matched catalyst comparisons. The larger rMD17 comparison uses energy-gradient forces and the separate settings in SI Section S11 (Table S8). `clifford_stf_full_10m` retains the larger architecture required by that comparison; `clifford_stf` and the configurable STF flags support the ablations.
 
-The larger rMD17 experiments use split 01, 950/50/1,000 configurations, seeds 42, 43, 44, and 45, and energy-gradient forces. Their model and optimizer settings are in ESI Section S15.
+`load_config` merges packaged defaults, the selected dataset and model YAMLs, an optional `--config` file, and CLI overrides. The CLI supports the existing `legacy` and `lightning` training engines. It writes configuration snapshots, manifests, checkpoints and metrics under `output_root`. The legacy trainer evaluates the best checkpoint on the test loader when training ends; `src/cliffordstf/training/evaluate.py` contains the evaluation routines. GPU training is needed for the reported runs.
 
-## Scientific checks
+## Development
 
-```bash
-uv run pytest
-```
+`src/cliffordstf/` contains the active model, data, training and evaluation package. Run the package tests with `uv run pytest`.
 
-The tests check Clifford algebra identities, STF projectors, rotational equivariance, energy invariance, permutation symmetry, and conservative-force consistency. Conservation checks apply to the energy-gradient model.
-
-## Citation
+## Preprint citation
 
 ```bibtex
 @article{polat2026geometric,

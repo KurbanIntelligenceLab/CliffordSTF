@@ -1,4 +1,16 @@
-"""``cliffordstf-train`` command-line entrypoint."""
+"""``cliffordstf-train`` command-line entrypoint.
+
+Wires :func:`cliffordstf.io.config.load_config` ->
+:func:`cliffordstf.data.build_dataloaders` -> training. The training
+backend is selected by ``cfg.training.engine``:
+
+* ``"legacy"`` (default) - :func:`cliffordstf.training.trainer.train`.
+* ``"lightning"`` - :func:`cliffordstf.training.lightning_trainer.train_lightning`.
+
+One training run is launched per ``LoaderSet`` returned by the dataset
+factory (multi-fold datasets such as MD17 trigger one run per fold).
+
+"""
 
 from __future__ import annotations
 

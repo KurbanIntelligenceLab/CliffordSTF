@@ -1,3 +1,6 @@
+# CliffordSTF-Full 10M config — ~10.17M params (verified via param sweep)
+# STF2+STF3 (20D) + Hodge dual forces + learned adaptive routing + cross-track
+# Larger architecture used in the rMD17 energy-gradient-force comparison.
 model:
   name: clifford_stf_full_10m
   interface: data_wrapper
@@ -14,5 +17,6 @@ model:
   use_adaptive_routing: true
   routing_mode: "learned"
   use_cross_track: true
+  # Disabled based on ablation
   use_self_interaction: false
   use_gp_readout: false

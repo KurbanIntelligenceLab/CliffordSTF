@@ -1,4 +1,8 @@
-"""Shared domain types used by ``cliffordstf`` modules and external plug-ins."""
+"""Shared domain types used by ``cliffordstf`` modules and external plug-ins.
+
+Anything imported by two or more modules lives here per
+``CODING_RULES.md`` §C.4.
+"""
 
 from __future__ import annotations
 
@@ -18,7 +22,11 @@ ModelFactory = Callable[["DictConfig"], "nn.Module"]
 """A callable that turns a resolved Hydra config into an ``nn.Module``."""
 
 DatasetFactory = Callable[["DictConfig"], "list[LoaderSet]"]
-"""A callable that turns a resolved config into a list of ``LoaderSet``."""
+"""A callable that turns a resolved config into a list of ``LoaderSet``.
+
+A factory returns one ``LoaderSet`` per training fold (single-element
+list for non-cross-validated datasets, multi-element for k-fold).
+"""
 
 
 @dataclass(frozen=True, slots=True)

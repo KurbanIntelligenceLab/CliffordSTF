@@ -40,7 +40,7 @@ def _build_with_dataset_factory(
     make_dataset: Callable[[str, int | None], Dataset[Data]],
 ) -> list[LoaderSet]:
     """Common scaffolding: build train/val/(test) loaders from a dataset factory."""
-    from cliffordstf.data import LoaderSet
+    from cliffordstf.data import LoaderSet  # local import: break circular dep
 
     ds_cfg = cfg.dataset
     max_train = ds_cfg.get("max_train_samples", None)

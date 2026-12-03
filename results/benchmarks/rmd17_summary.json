@@ -1,0 +1,16 @@
+{
+  "10M": {
+    "median_force_mae": 0.2083,
+    "mean_rel_std_pct": 16.2,
+    "pearson_epoch_ratio_vs_rel_std": 0.9,
+    "force_cos_min": 0.9994,
+    "force_cos_max": 1.0
+  },
+  "1.9M": {
+    "median_force_mae": 0.7317,
+    "mean_rel_std_pct": 31.7,
+    "pearson_epoch_ratio_vs_rel_std": -0.03,
+    "force_cos_min": 0.9954,
+    "force_cos_max": 0.9999
+  }
+}

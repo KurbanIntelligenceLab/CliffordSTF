@@ -1,0 +1,482 @@
+[
+  {
+    "source": "ethanol",
+    "target": "ethanol",
+    "seed": 1,
+    "variant": "l1",
+    "frames": 56,
+    "atoms": 56,
+    "mae": 0.8290453120580563,
+    "cos": -0.02245573697530078
+  },
+  {
+    "source": "ethanol",
+    "target": "aspirin",
+    "seed": 1,
+    "variant": "l1",
+    "frames": 1000,
+    "atoms": 21000,
+    "mae": 21.871868235508604,
+    "cos": 0.023150346378361084
+  },
+  {
+    "source": "ethanol",
+    "target": "ethanol",
+    "seed": 1,
+    "variant": "edge",
+    "frames": 56,
+    "atoms": 56,
+    "mae": 5.948033510991755,
+    "cos": 0.008902442351598436
+  },
+  {
+    "source": "ethanol",
+    "target": "aspirin",
+    "seed": 1,
+    "variant": "edge",
+    "frames": 1000,
+    "atoms": 21000,
+    "mae": 22.09166816861227,
+    "cos": 0.11012873003299697
+  },
+  {
+    "source": "ethanol",
+    "target": "ethanol",
+    "seed": 1,
+    "variant": "full",
+    "frames": 56,
+    "atoms": 56,
+    "mae": 4.083444142618689,
+    "cos": -0.08584108334474515
+  },
+  {
+    "source": "ethanol",
+    "target": "aspirin",
+    "seed": 1,
+    "variant": "full",
+    "frames": 1000,
+    "atoms": 21000,
+    "mae": 21.89748914554505,
+    "cos": 0.07473342939817604
+  },
+  {
+    "source": "ethanol",
+    "target": "ethanol",
+    "seed": 2,
+    "variant": "l1",
+    "frames": 56,
+    "atoms": 56,
+    "mae": 0.645053052852594,
+    "cos": -0.017934083705688046
+  },
+  {
+    "source": "ethanol",
+    "target": "aspirin",
+    "seed": 2,
+    "variant": "l1",
+    "frames": 1000,
+    "atoms": 21000,
+    "mae": 21.86997496345507,
+    "cos": 0.01935123308712301
+  },
+  {
+    "source": "ethanol",
+    "target": "ethanol",
+    "seed": 2,
+    "variant": "edge",
+    "frames": 56,
+    "atoms": 56,
+    "mae": 5.782696889219013,
+    "cos": 0.05786139027566162
+  },
+  {
+    "source": "ethanol",
+    "target": "aspirin",
+    "seed": 2,
+    "variant": "edge",
+    "frames": 1000,
+    "atoms": 21000,
+    "mae": 21.11337679617994,
+    "cos": 0.24888736739382764
+  },
+  {
+    "source": "ethanol",
+    "target": "ethanol",
+    "seed": 2,
+    "variant": "full",
+    "frames": 56,
+    "atoms": 56,
+    "mae": 0.7981212477627734,
+    "cos": 0.041832612094324574
+  },
+  {
+    "source": "ethanol",
+    "target": "aspirin",
+    "seed": 2,
+    "variant": "full",
+    "frames": 1000,
+    "atoms": 21000,
+    "mae": 21.940248723275975,
+    "cos": -0.006475943431222351
+  },
+  {
+    "source": "ethanol",
+    "target": "ethanol",
+    "seed": 3,
+    "variant": "l1",
+    "frames": 56,
+    "atoms": 56,
+    "mae": 0.3771376667509336,
+    "cos": -0.01737135619213342
+  },
+  {
+    "source": "ethanol",
+    "target": "aspirin",
+    "seed": 3,
+    "variant": "l1",
+    "frames": 1000,
+    "atoms": 21000,
+    "mae": 21.882453518636016,
+    "cos": 0.005352753908813876
+  },
+  {
+    "source": "ethanol",
+    "target": "ethanol",
+    "seed": 3,
+    "variant": "edge",
+    "frames": 56,
+    "atoms": 56,
+    "mae": 6.004554739988784,
+    "cos": 0.0028622863337261733
+  },
+  {
+    "source": "ethanol",
+    "target": "aspirin",
+    "seed": 3,
+    "variant": "edge",
+    "frames": 1000,
+    "atoms": 21000,
+    "mae": 22.211689215362256,
+    "cos": 0.05008815650423509
+  },
+  {
+    "source": "ethanol",
+    "target": "ethanol",
+    "seed": 3,
+    "variant": "full",
+    "frames": 56,
+    "atoms": 56,
+    "mae": 1.5710532788109788,
+    "cos": 0.050195537461353225
+  },
+  {
+    "source": "ethanol",
+    "target": "aspirin",
+    "seed": 3,
+    "variant": "full",
+    "frames": 1000,
+    "atoms": 21000,
+    "mae": 22.016156153244975,
+    "cos": -0.014012051194437958
+  },
+  {
+    "source": "ethanol",
+    "target": "ethanol",
+    "seed": 4,
+    "variant": "l1",
+    "frames": 56,
+    "atoms": 56,
+    "mae": 0.5042528483267031,
+    "cos": -0.030093744864944615
+  },
+  {
+    "source": "ethanol",
+    "target": "aspirin",
+    "seed": 4,
+    "variant": "l1",
+    "frames": 1000,
+    "atoms": 21000,
+    "mae": 21.877543094120238,
+    "cos": 0.0002469857499030341
+  },
+  {
+    "source": "ethanol",
+    "target": "ethanol",
+    "seed": 4,
+    "variant": "edge",
+    "frames": 56,
+    "atoms": 56,
+    "mae": 7.879939649849827,
+    "cos": 0.06510973823784508
+  },
+  {
+    "source": "ethanol",
+    "target": "aspirin",
+    "seed": 4,
+    "variant": "edge",
+    "frames": 1000,
+    "atoms": 21000,
+    "mae": 19.325196196422844,
+    "cos": 0.46818568451421466
+  },
+  {
+    "source": "ethanol",
+    "target": "ethanol",
+    "seed": 4,
+    "variant": "full",
+    "frames": 56,
+    "atoms": 56,
+    "mae": 1.4024126356264937,
+    "cos": -0.1508006234208658
+  },
+  {
+    "source": "ethanol",
+    "target": "aspirin",
+    "seed": 4,
+    "variant": "full",
+    "frames": 1000,
+    "atoms": 21000,
+    "mae": 21.920651458520084,
+    "cos": 0.042618282604812575
+  },
+  {
+    "source": "aspirin",
+    "target": "ethanol",
+    "seed": 1,
+    "variant": "l1",
+    "frames": 1000,
+    "atoms": 9000,
+    "mae": 20.05818108418429,
+    "cos": 0.05559662947396444
+  },
+  {
+    "source": "aspirin",
+    "target": "aspirin",
+    "seed": 1,
+    "variant": "l1",
+    "frames": 116,
+    "atoms": 116,
+    "mae": 0.4368004340727904,
+    "cos": -0.0006761042121748741
+  },
+  {
+    "source": "aspirin",
+    "target": "ethanol",
+    "seed": 1,
+    "variant": "edge",
+    "frames": 1000,
+    "atoms": 9000,
+    "mae": 19.45907098663987,
+    "cos": 0.24803826857894704
+  },
+  {
+    "source": "aspirin",
+    "target": "aspirin",
+    "seed": 1,
+    "variant": "edge",
+    "frames": 116,
+    "atoms": 116,
+    "mae": 4.937260735414864,
+    "cos": -0.019270249803809522
+  },
+  {
+    "source": "aspirin",
+    "target": "ethanol",
+    "seed": 1,
+    "variant": "full",
+    "frames": 1000,
+    "atoms": 9000,
+    "mae": 20.25162815672186,
+    "cos": 0.022871892804328334
+  },
+  {
+    "source": "aspirin",
+    "target": "aspirin",
+    "seed": 1,
+    "variant": "full",
+    "frames": 116,
+    "atoms": 116,
+    "mae": 1.0645200279597489,
+    "cos": -0.017085460786280322
+  },
+  {
+    "source": "aspirin",
+    "target": "ethanol",
+    "seed": 2,
+    "variant": "l1",
+    "frames": 1000,
+    "atoms": 9000,
+    "mae": 20.367986785146,
+    "cos": -0.003192063881752707
+  },
+  {
+    "source": "aspirin",
+    "target": "aspirin",
+    "seed": 2,
+    "variant": "l1",
+    "frames": 116,
+    "atoms": 116,
+    "mae": 3.678774279095007,
+    "cos": -0.0037606332996948317
+  },
+  {
+    "source": "aspirin",
+    "target": "ethanol",
+    "seed": 2,
+    "variant": "edge",
+    "frames": 1000,
+    "atoms": 9000,
+    "mae": 20.093467118298076,
+    "cos": 0.09195896156884359
+  },
+  {
+    "source": "aspirin",
+    "target": "aspirin",
+    "seed": 2,
+    "variant": "edge",
+    "frames": 116,
+    "atoms": 116,
+    "mae": 4.364594019195568,
+    "cos": -0.051494151269778146
+  },
+  {
+    "source": "aspirin",
+    "target": "ethanol",
+    "seed": 2,
+    "variant": "full",
+    "frames": 1000,
+    "atoms": 9000,
+    "mae": 20.205753854334432,
+    "cos": -0.008524678203356935
+  },
+  {
+    "source": "aspirin",
+    "target": "aspirin",
+    "seed": 2,
+    "variant": "full",
+    "frames": 116,
+    "atoms": 116,
+    "mae": 1.5559918745347108,
+    "cos": -0.01799025456026313
+  },
+  {
+    "source": "aspirin",
+    "target": "ethanol",
+    "seed": 3,
+    "variant": "l1",
+    "frames": 1000,
+    "atoms": 9000,
+    "mae": 20.075583491060176,
+    "cos": 0.0011336695340468665
+  },
+  {
+    "source": "aspirin",
+    "target": "aspirin",
+    "seed": 3,
+    "variant": "l1",
+    "frames": 116,
+    "atoms": 116,
+    "mae": 0.6940051196701292,
+    "cos": -0.002128514257303084
+  },
+  {
+    "source": "aspirin",
+    "target": "ethanol",
+    "seed": 3,
+    "variant": "edge",
+    "frames": 1000,
+    "atoms": 9000,
+    "mae": 20.2837890222773,
+    "cos": 0.032070389084674494
+  },
+  {
+    "source": "aspirin",
+    "target": "aspirin",
+    "seed": 3,
+    "variant": "edge",
+    "frames": 116,
+    "atoms": 116,
+    "mae": 3.4763568138774805,
+    "cos": -0.03490975536462076
+  },
+  {
+    "source": "aspirin",
+    "target": "ethanol",
+    "seed": 3,
+    "variant": "full",
+    "frames": 1000,
+    "atoms": 9000,
+    "mae": 20.30291123690237,
+    "cos": 0.0319352149748205
+  },
+  {
+    "source": "aspirin",
+    "target": "aspirin",
+    "seed": 3,
+    "variant": "full",
+    "frames": 116,
+    "atoms": 116,
+    "mae": 2.691688022688054,
+    "cos": -0.06404114189891391
+  },
+  {
+    "source": "aspirin",
+    "target": "ethanol",
+    "seed": 4,
+    "variant": "l1",
+    "frames": 1000,
+    "atoms": 9000,
+    "mae": 20.087578244456143,
+    "cos": -0.005898297537115837
+  },
+  {
+    "source": "aspirin",
+    "target": "aspirin",
+    "seed": 4,
+    "variant": "l1",
+    "frames": 116,
+    "atoms": 116,
+    "mae": 0.8047839813786224,
+    "cos": -0.003183888976946031
+  },
+  {
+    "source": "aspirin",
+    "target": "ethanol",
+    "seed": 4,
+    "variant": "edge",
+    "frames": 1000,
+    "atoms": 9000,
+    "mae": 20.092694113532186,
+    "cos": 0.0004860563380271271
+  },
+  {
+    "source": "aspirin",
+    "target": "aspirin",
+    "seed": 4,
+    "variant": "edge",
+    "frames": 116,
+    "atoms": 116,
+    "mae": 1.2948259944778844,
+    "cos": 0.0012894906335718084
+  },
+  {
+    "source": "aspirin",
+    "target": "ethanol",
+    "seed": 4,
+    "variant": "full",
+    "frames": 1000,
+    "atoms": 9000,
+    "mae": 19.244938970660645,
+    "cos": 0.3159379520953627
+  },
+  {
+    "source": "aspirin",
+    "target": "aspirin",
+    "seed": 4,
+    "variant": "full",
+    "frames": 116,
+    "atoms": 116,
+    "mae": 6.2504002369646035,
+    "cos": -0.022819036541825134
+  }
+]

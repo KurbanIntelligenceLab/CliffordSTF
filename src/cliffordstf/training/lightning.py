@@ -3,7 +3,7 @@
 Step 18 of the Phase-2 Lightning migration. Provides
 :class:`CliffordSTFLightningModule`, a thin :class:`pytorch_lightning.LightningModule`
 that wraps an existing ``nn.Module`` (in-tree :mod:`cliffordstf.models` or
-plug-in :mod:`baselines`) and delegates loss / optimizer / scheduler
+user-supplied models) and delegates loss / optimizer / scheduler
 construction to the existing builders so the same YAML drives both the
 legacy :func:`cliffordstf.training.trainer.train` loop and a Lightning
 :class:`pytorch_lightning.Trainer`.

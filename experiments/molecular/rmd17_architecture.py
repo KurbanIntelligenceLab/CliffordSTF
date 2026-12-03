@@ -1,46 +1,21 @@
-"""Matched molecular comparison, using the upstream March CliffordIP release as the L=1 control."""
+"""Matched molecular comparison of the edge-only and full CliffordSTF models."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import statistics
 import time
-from unittest.mock import patch
 
 import numpy as np
 import torch
 from torch_geometric.data import Batch, Data
 
-from cliffordip import interaction, cliffordip as original_algebra, wrapper
-from cliffordstf.models._algebra.clifford import compute_layer_grades
 from cliffordstf.models.wrapper import CliffordSTFWrapper
 from aspirin_readout import score_file
 from train_stability import make_model as make_full
 
 MOLECULES = ("ethanol", "aspirin", "uracil", "benzene", "paracetamol", "salicylic",
              "azobenzene", "toluene", "malonaldehyde", "naphthalene")
-VARIANTS = ("l1", "edge", "full")
-UPSTREAM = "88c918ea60b8a6b8ab9602194f159e8043a58d9a"
-
-
-def check_upstream():
-    for module, expected in (
-        (interaction, "0aa7e575ab15a54436dfc65106fb734da1f7694b4763497d52e5e9eeb1f3208e"),
-        (original_algebra, "67a4cc5845b7587a4febc066d04a4a5428f2c75e947e3d81b5fcb12a9dc5d6e7"),
-        (wrapper, "2246a4059b79996cb65ad18929f4f110ee55adb8c5abd86b688a44bbb9c03b13"),
-    ):
-        assert hashlib.sha256(Path(module.__file__).read_bytes()).hexdigest() == expected, module.__file__
-
-
-class CliffordIPReadout(wrapper.CliffordIPWrapper):
-    def _build_edges(self, data):
-        edges, shifts = CliffordSTFWrapper._build_edges(self, data)
-        assert shifts is None
-        return edges
-
-    def forward(self, data):
-        energy, forces = super().forward(data)
-        return energy / self.energy_divisor, forces
+VARIANTS = ("edge", "full")
 
 
 def model(opts):
@@ -52,35 +27,7 @@ def model(opts):
             stf_mode="none", use_hodge_forces=False, use_adaptive_routing=False, routing_mode="none",
             use_self_interaction=False, use_gp_readout=False, use_cross_track=False,
             energy_readout_divisor=opts.energy_readout_divisor).cuda()
-    assert opts.variant == "l1"
-    def capped_schedule(n_layers, edge_grades):
-        return compute_layer_grades(n_layers, edge_grades, max_grade=1)
-    with patch.object(interaction, "compute_layer_grades", capped_schedule):
-        net = CliffordIPReadout(n_channels=80, n_hidden_output=80, n_interactions=5, n_rbf=50,
-             cutoff=6, max_neighbors=50, direct_forces=True, use_l2=False, use_ema=False)
-    net.energy_divisor = opts.energy_readout_divisor
-    return net.cuda()
-
-
-@torch.no_grad()
-def inspect_l1(net, batch):
-    raw = net._get_raw_model()
-    assert raw._grade_schedule == [(0, 1)] * 5
-    assert not raw.edge_embed.use_l2 and raw.edge_embed.scalar_net[0].in_features == 50
-    maxima = []
-    signal = []
-    def check(module, args, output):
-        assert output.shape[-1] == 8
-        maxima.append(float(output[..., 4:].abs().max()))
-        signal.append(float(output[..., 1:4].abs().max()))
-    handles = [m.register_forward_hook(check) for m in (raw.edge_embed, *raw.interactions)]
-    try:
-        net(batch)
-    finally:
-        for handle in handles:
-            handle.remove()
-    assert len(maxima) == 6 and max(maxima) == 0 and min(signal) > 0, (maxima, signal)
-    return maxima
+    raise ValueError(f"Unknown CliffordSTF variant: {opts.variant}")
 
 
 def batch_data(molecule):
@@ -171,8 +118,6 @@ def run(mol, seed, variant, dataset):
     elif not path.exists():
         torch.manual_seed(seed)
         net = model(opts)
-        if variant == "l1":
-            inspect_l1(net, batches[0])
         opt = torch.optim.Adam(net.parameters(), lr=1e-4)
         rng = np.random.default_rng(555)
         order = np.concatenate([rng.permutation(28) for _ in range(20)])
@@ -210,7 +155,6 @@ def run(mol, seed, variant, dataset):
             np.testing.assert_allclose([audit[kind]["energy_mae"], audit[kind]["force_mae"]],
                                       record[kind+"_test"], rtol=0.00025, atol=0.0002)
         assert audit["raw"]["force_mae"] == audit["refit"]["force_mae"]
-        grade_leak = inspect_l1(net,batches[32]) if variant == "l1" else None
         params = sum(p.numel() for p in net.parameters())
         del net, state
     finally:
@@ -219,8 +163,8 @@ def run(mol, seed, variant, dataset):
     output = dict(molecule=mol, seed=seed, variant=variant, steps=560, atoms=atoms, params=params,
           raw=audit["raw"], refit=audit["refit"], ridge_penalty=record["penalty"],
           clipped=ckpt["clipped"], max_grad=ckpt["max_grad"], median_train_ms=train_ms,
-          peak_allocated_mib=peak, upstream=UPSTREAM if variant=="l1" else None,
-          edge_and_layer_high_grade_max=grade_leak, reused_full=reused)
+          peak_allocated_mib=peak,
+          reused_full=reused)
     temp = result.with_suffix(".tmp")
     temp.write_text(json.dumps(output, allow_nan=False)+"\n")
     temp.replace(result)
@@ -228,7 +172,6 @@ def run(mol, seed, variant, dataset):
 
 
 if __name__ == "__main__":
-    check_upstream()
     for molecule in MOLECULES:
         data = batch_data(molecule)
         for random_seed in (42, 43):

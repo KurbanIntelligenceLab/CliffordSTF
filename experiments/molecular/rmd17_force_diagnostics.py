@@ -7,7 +7,7 @@ import numpy as np
 import torch
 from torch_geometric.data import Batch, Data
 
-from rmd17_architecture import check_upstream, inspect_l1, model
+from rmd17_architecture import model
 
 
 def batch(z, coords, dtype):
@@ -52,7 +52,7 @@ def score_molecule(molecule):
         masks[f"Z_{number}"] = np.broadcast_to(z.numpy() == number, norms.shape)
     output = []
     for seed in range(1, 5):
-        for variant in ("l1", "edge", "full"):
+        for variant in ("edge", "full"):
             directory = Path("manuscript250") / molecule / str(seed) / variant
             state = torch.load(directory / "best.pt", weights_only=True, map_location="cpu")
             opts = argparse.Namespace(**state["options"])
@@ -61,8 +61,6 @@ def score_molecule(molecule):
             opts.fused = False
             net = model(opts).eval().requires_grad_(False)
             net.load_state_dict(state["model"])
-            if variant == "l1":
-                inspect_l1(net, batch(z, xyz[:2], torch.float32))
             direct, conservative = [], []
             for coords in np.array_split(xyz, 50):
                 sample = batch(z, coords, torch.float32)
@@ -99,7 +97,6 @@ def score_molecule(molecule):
 
 
 if __name__ == "__main__":
-    check_upstream()
     torch.use_deterministic_algorithms(True)
     rows = [row for mol in ("ethanol", "aspirin") for row in score_molecule(mol)]
     Path("rmd17_force_diagnostics.json").write_text(json.dumps(rows, indent=2, allow_nan=False)+"\n")

@@ -8,7 +8,7 @@ import torch
 from ase.data import atomic_masses, covalent_radii
 from scipy.spatial.transform import Rotation
 
-from rmd17_architecture import check_upstream, model
+from rmd17_architecture import model
 from rmd17_force_diagnostics import batch
 
 CONVERSION = 0.0004184  # kcal/mol divided by amu -> A^2/fs^2
@@ -84,7 +84,6 @@ def trajectories(net, xyz, z, dt):
 
 
 def main():
-    check_upstream()
     torch.use_deterministic_algorithms(True)
     out=[]
     for mol in ['ethanol','aspirin']:
@@ -93,7 +92,7 @@ def main():
             xyz=data['coords'][ids.numpy()]
             z=torch.as_tensor(data['nuclear_charges'],dtype=torch.long)
         for seed in range(1,5):
-            for variant in ['l1','edge','full']:
+            for variant in ['edge','full']:
                 state=torch.load(Path('manuscript250')/mol/str(seed)/variant/'best.pt',map_location='cpu',weights_only=True)
                 assert torch.equal(ids,state['split_ids'][-1000:])
                 opts=argparse.Namespace(**state['options'])
@@ -102,7 +101,7 @@ def main():
                 net.load_state_dict(state['model'])
                 net.double()
                 row=dict(molecule=mol,variant=variant,seed=seed, symmetry=symmetry(net,xyz[:8],z))
-                if seed==1 and variant in ('l1','full'):
+                if seed==1 and variant == 'full':
                     row['trajectories']=[trajectories(net,xyz,z,dt) for dt in (.5,.25)]
                 out.append(row)
                 dst=Path('reviewer_dynamics.json')

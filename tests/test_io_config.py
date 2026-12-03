@@ -90,7 +90,7 @@ def test_load_config_uses_defaults_dict(configs_root: Path) -> None:
 
 
 def test_extra_search_paths_layered_after_default(configs_root: Path, tmp_path: Path) -> None:
-    extras = tmp_path / "baselines_configs"
+    extras = tmp_path / "custom_configs"
     (extras / "model").mkdir(parents=True)
     (extras / "model" / "plugged_in.yaml").write_text("model:\n  name: plugged_in\n  hidden: 256\n")
     cfg = load_config(

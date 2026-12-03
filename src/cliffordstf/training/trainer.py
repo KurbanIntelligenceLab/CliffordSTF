@@ -168,8 +168,7 @@ def train_one_run(
         extra_parts: Path segments appended to ``build_output_dirs`` so
             per-fold runs don't share an experiment directory.
         model_extras: Optional plug-in catalog merged on top of the
-            in-tree ``AVAILABLE_MODELS`` so the CLI can resolve baseline
-            variants (e.g. ``model.name=clifford`` from ``baselines``).
+            in-tree ``AVAILABLE_MODELS`` for this training run.
     """
     _, model_dir, logs_dir = build_output_dirs(cfg, extra_parts)
 

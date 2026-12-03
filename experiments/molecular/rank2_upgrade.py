@@ -8,7 +8,7 @@ import numpy as np
 import torch
 
 from reviewer_angular_control import features, ridge
-from rmd17_architecture import check_upstream, model
+from rmd17_architecture import model
 from rmd17_architecture_250 import Frames, train
 
 MOLECULES = ("ethanol", "aspirin")
@@ -109,7 +109,6 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("phase", choices=("angles","repair"))
     args = cli.parse_args()
-    check_upstream()
     if args.phase == "angles":
         for mol in MOLECULES:
             angle_fits(mol)

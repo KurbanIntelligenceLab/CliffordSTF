@@ -114,9 +114,7 @@ def build_model(
         name: Name of the model variant (e.g. ``"clifford_stf_full"``).
         cfg: Resolved Hydra config; passed straight through to the factory.
         extras: Optional supplementary catalog merged on top of
-            ``AVAILABLE_MODELS``. The CLI uses this to plug in
-            ``baselines.AVAILABLE_MODELS`` when the optional baselines
-            package is installed.
+            ``AVAILABLE_MODELS``.
 
     Returns:
         The constructed ``nn.Module``.

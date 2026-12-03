@@ -8,7 +8,7 @@ import numpy as np
 import torch
 from torch_geometric.data import Batch, Data
 
-from rmd17_architecture import check_upstream, model, inspect_l1
+from rmd17_architecture import model
 
 
 @torch.no_grad()
@@ -24,7 +24,7 @@ def verify_molecule(mol):
                for p in group]).cuda() for group in np.array_split(xyz,50)]
     reference = float(np.abs(forces).mean())
     for seed in (1,2,3,4):
-        for kind in ("l1","edge","full"):
+        for kind in ("edge","full"):
             path=Path("manuscript250")/mol/str(seed)/kind
             record=json.loads((path/"metrics.json").read_text())
             best=torch.load(path/"best.pt", map_location="cpu", weights_only=True)
@@ -36,8 +36,6 @@ def verify_molecule(mol):
             opts.fused=False
             net=model(opts).eval()
             net.load_state_dict(best["model"])
-            if kind=="l1":
-                inspect_l1(net,batches[0])
             pred=[net(batch) for batch in batches]
             e=torch.cat([v[0] for v in pred]).cpu().double().numpy().reshape(-1)
             f=torch.cat([v[1] for v in pred]).cpu().double().numpy().reshape(forces.shape)
@@ -55,7 +53,6 @@ def verify_molecule(mol):
 
 
 if __name__=="__main__":
-    check_upstream()
     torch.use_deterministic_algorithms(True)
     records=[]
     for molecule in ("ethanol","aspirin"):

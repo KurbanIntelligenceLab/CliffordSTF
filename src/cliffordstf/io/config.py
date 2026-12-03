@@ -12,9 +12,7 @@ Design notes:
 - The packaged ``cliffordstf/configs/`` directory is the default config
   root (resolved relative to this module so editable installs and built
   wheels both work).
-- Callers may pass ``extra_search_paths`` so the optional ``baselines``
-  package can plug its own ``configs/`` directory into the lookup
-  without using a global registry (Amendment 1).
+- Callers may pass ``extra_search_paths`` to include additional configuration directories.
 """
 
 from __future__ import annotations
@@ -63,8 +61,7 @@ def load_config(
             before ``dataset.yaml`` (useful for trainers that pre-pin
             ``dataset.name``).
         extra_search_paths: Additional config roots searched after
-            ``DEFAULT_CONFIGS_DIR``. Used to plug in ``baselines``-style
-            third-party config directories.
+            ``DEFAULT_CONFIGS_DIR``.
 
     Returns:
         The merged ``DictConfig`` with interpolations resolved.

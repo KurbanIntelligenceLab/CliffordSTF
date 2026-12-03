@@ -3,26 +3,6 @@
     "source": "ethanol",
     "target": "ethanol",
     "seed": 1,
-    "variant": "l1",
-    "frames": 56,
-    "atoms": 56,
-    "mae": 0.8290453120580563,
-    "cos": -0.02245573697530078
-  },
-  {
-    "source": "ethanol",
-    "target": "aspirin",
-    "seed": 1,
-    "variant": "l1",
-    "frames": 1000,
-    "atoms": 21000,
-    "mae": 21.871868235508604,
-    "cos": 0.023150346378361084
-  },
-  {
-    "source": "ethanol",
-    "target": "ethanol",
-    "seed": 1,
     "variant": "edge",
     "frames": 56,
     "atoms": 56,
@@ -58,26 +38,6 @@
     "atoms": 21000,
     "mae": 21.89748914554505,
     "cos": 0.07473342939817604
-  },
-  {
-    "source": "ethanol",
-    "target": "ethanol",
-    "seed": 2,
-    "variant": "l1",
-    "frames": 56,
-    "atoms": 56,
-    "mae": 0.645053052852594,
-    "cos": -0.017934083705688046
-  },
-  {
-    "source": "ethanol",
-    "target": "aspirin",
-    "seed": 2,
-    "variant": "l1",
-    "frames": 1000,
-    "atoms": 21000,
-    "mae": 21.86997496345507,
-    "cos": 0.01935123308712301
   },
   {
     "source": "ethanol",
@@ -123,26 +83,6 @@
     "source": "ethanol",
     "target": "ethanol",
     "seed": 3,
-    "variant": "l1",
-    "frames": 56,
-    "atoms": 56,
-    "mae": 0.3771376667509336,
-    "cos": -0.01737135619213342
-  },
-  {
-    "source": "ethanol",
-    "target": "aspirin",
-    "seed": 3,
-    "variant": "l1",
-    "frames": 1000,
-    "atoms": 21000,
-    "mae": 21.882453518636016,
-    "cos": 0.005352753908813876
-  },
-  {
-    "source": "ethanol",
-    "target": "ethanol",
-    "seed": 3,
     "variant": "edge",
     "frames": 56,
     "atoms": 56,
@@ -178,26 +118,6 @@
     "atoms": 21000,
     "mae": 22.016156153244975,
     "cos": -0.014012051194437958
-  },
-  {
-    "source": "ethanol",
-    "target": "ethanol",
-    "seed": 4,
-    "variant": "l1",
-    "frames": 56,
-    "atoms": 56,
-    "mae": 0.5042528483267031,
-    "cos": -0.030093744864944615
-  },
-  {
-    "source": "ethanol",
-    "target": "aspirin",
-    "seed": 4,
-    "variant": "l1",
-    "frames": 1000,
-    "atoms": 21000,
-    "mae": 21.877543094120238,
-    "cos": 0.0002469857499030341
   },
   {
     "source": "ethanol",
@@ -243,26 +163,6 @@
     "source": "aspirin",
     "target": "ethanol",
     "seed": 1,
-    "variant": "l1",
-    "frames": 1000,
-    "atoms": 9000,
-    "mae": 20.05818108418429,
-    "cos": 0.05559662947396444
-  },
-  {
-    "source": "aspirin",
-    "target": "aspirin",
-    "seed": 1,
-    "variant": "l1",
-    "frames": 116,
-    "atoms": 116,
-    "mae": 0.4368004340727904,
-    "cos": -0.0006761042121748741
-  },
-  {
-    "source": "aspirin",
-    "target": "ethanol",
-    "seed": 1,
     "variant": "edge",
     "frames": 1000,
     "atoms": 9000,
@@ -298,26 +198,6 @@
     "atoms": 116,
     "mae": 1.0645200279597489,
     "cos": -0.017085460786280322
-  },
-  {
-    "source": "aspirin",
-    "target": "ethanol",
-    "seed": 2,
-    "variant": "l1",
-    "frames": 1000,
-    "atoms": 9000,
-    "mae": 20.367986785146,
-    "cos": -0.003192063881752707
-  },
-  {
-    "source": "aspirin",
-    "target": "aspirin",
-    "seed": 2,
-    "variant": "l1",
-    "frames": 116,
-    "atoms": 116,
-    "mae": 3.678774279095007,
-    "cos": -0.0037606332996948317
   },
   {
     "source": "aspirin",
@@ -363,26 +243,6 @@
     "source": "aspirin",
     "target": "ethanol",
     "seed": 3,
-    "variant": "l1",
-    "frames": 1000,
-    "atoms": 9000,
-    "mae": 20.075583491060176,
-    "cos": 0.0011336695340468665
-  },
-  {
-    "source": "aspirin",
-    "target": "aspirin",
-    "seed": 3,
-    "variant": "l1",
-    "frames": 116,
-    "atoms": 116,
-    "mae": 0.6940051196701292,
-    "cos": -0.002128514257303084
-  },
-  {
-    "source": "aspirin",
-    "target": "ethanol",
-    "seed": 3,
     "variant": "edge",
     "frames": 1000,
     "atoms": 9000,
@@ -418,26 +278,6 @@
     "atoms": 116,
     "mae": 2.691688022688054,
     "cos": -0.06404114189891391
-  },
-  {
-    "source": "aspirin",
-    "target": "ethanol",
-    "seed": 4,
-    "variant": "l1",
-    "frames": 1000,
-    "atoms": 9000,
-    "mae": 20.087578244456143,
-    "cos": -0.005898297537115837
-  },
-  {
-    "source": "aspirin",
-    "target": "aspirin",
-    "seed": 4,
-    "variant": "l1",
-    "frames": 116,
-    "atoms": 116,
-    "mae": 0.8047839813786224,
-    "cos": -0.003183888976946031
   },
   {
     "source": "aspirin",

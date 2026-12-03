@@ -10,7 +10,7 @@ Phase 2 Step 20. The legacy trainer drives EMA via four methods that
 * ``restore_from_ema()`` — swap back when validation / test ends.
 
 :class:`EMACallback` wires the same lifecycle through Lightning hooks.
-Models that do not expose these methods (most baselines) are a no-op:
+Models that do not expose these methods are a no-op:
 the callback simply skips its body when the four attributes are
 absent, so it is safe to install for every variant.
 """

@@ -4,13 +4,12 @@ import json
 from pathlib import Path
 import numpy as np
 import torch
-from rmd17_architecture import model,check_upstream
+from rmd17_architecture import model
 from rmd17_force_diagnostics import batch
 
 @torch.no_grad()
 def main():
     torch.use_deterministic_algorithms(True)
-    check_upstream()
     sources={}
     for mol in ['ethanol','aspirin']:
         with np.load(mol+'.npz') as data:
@@ -23,7 +22,7 @@ def main():
     rows=[]
     for mol in sources:
         for seed in range(1,5):
-            for variant in ['l1','edge','full']:
+            for variant in ['edge','full']:
                 state=torch.load(Path('manuscript250')/mol/str(seed)/variant/'best.pt',weights_only=True,map_location='cpu')
                 opts=argparse.Namespace(**state['options'])
                 opts.fused=False

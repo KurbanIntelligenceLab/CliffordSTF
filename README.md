@@ -2,7 +2,7 @@
 
 **Geometric algebra meets Cartesian tensors: higher-order equivariance for interatomic potentials**
 
-CliffordSTF adds rank-two and rank-three symmetric traceless tensors to Clifford multivector message passing. The direct-force network improved aggregate rMD17 force cosine from 0.051 to 0.507 relative to CliffordIP. An edge-only configuration approached the full network in the four-molecule ablation.
+CliffordSTF adds rank-two and rank-three symmetric traceless tensors to Clifford multivector message passing. The direct-force network achieved aggregate rMD17 force cosine of 0.507. An edge-only configuration approached the full network in the four-molecule ablation.
 
 A separate conservative energy model isolates angular order at fixed coefficient count. Replacing scalar neighbour counts with quadrupole correlations reduced mean force MAE from 2.513 to 2.192 kcal/mol/Å across ten rMD17 molecules. Force direction improved in all 40 paired fits. At the larger matched size, rank three gave lower force MAE on three molecules and distance-weighted rank two on seven. Both extensions completed eight 100 fs trajectory starts within the bond-stretch threshold. The original direct-force network crossed the threshold on all eight starts.
 
@@ -18,13 +18,7 @@ The package targets Python 3.12 and uses `uv` with the committed lock file:
 uv sync --frozen
 ```
 
-The optional baseline dependencies are installed with:
-
-```bash
-uv sync --frozen --extra baselines
-```
-
-MACE, NequIP and ICTP adapters import their upstream packages only when selected. Their dependencies may require separate environments. The adapters are available for independent experiments. Accuracy values for external models in the primary rMD17, OC20 and OC22 benchmark tables come from the [published CliffordIP study](https://doi.org/10.1038/s41524-026-02259-8). The larger-model rMD17 comparison uses the separately published references recorded in `results/benchmarks/rmd17_multiseed.json`.
+The primary rMD17, OC20 and OC22 comparisons cite the [CliffordIP benchmark](https://doi.org/10.1038/s41524-026-02259-8). The release contains CliffordSTF measurements and the controls developed for this study.
 
 ## Data access
 
@@ -64,7 +58,7 @@ Use the corresponding settings in SI Section S13 for OC20 and OC22. The larger r
 
 ## Development
 
-`src/cliffordstf/` contains the active model, data, training and evaluation package. `baselines/` contains comparison-model adapters. `tests/` and `baselines/tests/` contain their checks. Run `uv run pytest` in a complete project environment. Optional baseline tests skip when their upstream package is unavailable.
+`src/cliffordstf/` contains the active model, data, training and evaluation package. Run the package tests with `uv run pytest`.
 
 ## Citation
 

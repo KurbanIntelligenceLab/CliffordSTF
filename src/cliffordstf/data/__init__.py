@@ -60,8 +60,7 @@ def build_dataloaders(
     Args:
         cfg: Resolved config. ``cfg.dataset.name`` selects the factory.
         extras: Optional extra factories that override / extend
-            ``AVAILABLE_DATASETS`` for one call (used by the
-            ``baselines`` package to plug in its own datasets).
+            ``AVAILABLE_DATASETS`` for one call.
 
     Returns:
         One ``LoaderSet`` per training fold (single-element list for

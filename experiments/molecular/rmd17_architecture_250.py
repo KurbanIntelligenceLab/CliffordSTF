@@ -11,7 +11,7 @@ import numpy as np
 import torch
 from torch_geometric.data import Data
 
-from rmd17_architecture import VARIANTS, UPSTREAM, check_upstream, inspect_l1, model, update
+from rmd17_architecture import VARIANTS, model, update
 
 
 class Frames:
@@ -79,7 +79,6 @@ def train(molecule, seed, variant, frames, *, use_edge_stf2=False):
     opts.use_edge_stf2 = use_edge_stf2
     torch.manual_seed(seed)
     net = model(opts)
-    leakage = inspect_l1(net, frames.validation[0]) if variant == "l1" else None
     adam = torch.optim.Adam(net.parameters(), lr=1e-4)
     order_rng = torch.Generator().manual_seed(seed+1)
     # Match persistent DataLoader's initial iterator/worker base seed and RandomSampler order.
@@ -134,17 +133,15 @@ def train(molecule, seed, variant, frames, *, use_edge_stf2=False):
     opts.fused = False
     check = model(opts)
     check.load_state_dict(state["model"])
-    if variant == "l1":
-        leakage = inspect_l1(check, frames.test[0])
     check_val, check_test = measure(check, frames.validation), measure(check, frames.test)
     for key in test:
         np.testing.assert_allclose([check_val[key],check_test[key]], [state["val"][key],test[key]],
                                    rtol=5e-4, atol=.025 if "energy" in key else 1e-4)
     output = dict(molecule=molecule, seed=seed, variant=label, params=sum(p.numel() for p in check.parameters()),
-            source_commit=UPSTREAM if variant=="l1" else None, epoch_cap=250, best_epoch=best_epoch,
+            epoch_cap=250, best_epoch=best_epoch,
             epochs=len(history), steps=29*len(history), clipped=sum(row["clipped"] for row in history),
             test=check_test, validation=check_val, split_sha256=hashlib.sha256(frames.ids.numpy().tobytes()).hexdigest(),
-            grade_leakage=leakage, energy_unit="kcal/mol", force_unit="kcal/mol/angstrom", epochs_log=history)
+            energy_unit="kcal/mol", force_unit="kcal/mol/angstrom", epochs_log=history)
     tmp = result.with_suffix(".tmp")
     tmp.write_text(json.dumps(output, allow_nan=False)+"\n")
     tmp.replace(result)
@@ -152,7 +149,6 @@ def train(molecule, seed, variant, frames, *, use_edge_stf2=False):
 
 
 if __name__ == "__main__":
-    check_upstream()
     for seed in (1, 2, 3, 4):
         for mol in ("ethanol", "aspirin"):
             data = Frames(mol,seed)

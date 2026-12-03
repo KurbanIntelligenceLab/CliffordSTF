@@ -8,7 +8,7 @@ import numpy as np
 import torch
 from torch_geometric.data import Batch, Data
 
-from rmd17_architecture import check_upstream, model
+from rmd17_architecture import model
 
 
 @torch.no_grad()
@@ -59,7 +59,6 @@ if __name__=="__main__":
     parser.add_argument("--reference",type=Path,required=True)
     parser.add_argument("--results",type=Path,required=True)
     args=parser.parse_args()
-    check_upstream()
     torch.use_deterministic_algorithms(True)
     verified=[]
     for molecule in ("ethanol","aspirin"):

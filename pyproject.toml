@@ -40,21 +40,6 @@ dependencies = [
   "lmdb>=2.2.0",
 ]
 
-[project.optional-dependencies]
-baselines = [
-  "faenet>=0.1",
-  "gotennet>=0.1",
-  "schnetpack>=2.0",
-  "torchmd-net>=2.0",
-]
-# mace-torch (pins e3nn==0.4.4) and nequip (needs e3nn>=0.5.6) cannot
-# coexist; install whichever variant family you need in its own venv:
-#   uv pip install mace-torch     # for mace_l1 / mace_l2 / mace_l3
-#   uv pip install nequip         # for nequip
-# The ictp package is not on PyPI and is installed from upstream
-# directly (no pin here):
-#   uv pip install ictp           # for ictp_l1 / ictp_l2 / ictp_l3
-
 [project.scripts]
 cliffordstf-train = "cliffordstf.cli:main"
 
@@ -89,7 +74,7 @@ torch-sparse = ["torch"]
 torch-cluster = ["torch"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/cliffordstf", "baselines"]
+packages = ["src/cliffordstf"]
 
 [tool.hatch.build.targets.sdist]
 include = [
@@ -98,7 +83,6 @@ include = [
   "results",
   "tests",
   "uv.lock",
-  "baselines",
   "README.md",
   "LICENSE",
   "pyproject.toml",
@@ -107,7 +91,7 @@ include = [
 [tool.ruff]
 target-version = "py312"
 line-length = 100
-extend-exclude = ["baselines", "reproduction", "manuscript_work"]
+extend-exclude = ["reproduction", "manuscript_work"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "UP", "B", "ANN", "RUF", "SIM", "PTH", "RET"]
@@ -127,15 +111,11 @@ warn_redundant_casts = true
 files = ["src/cliffordstf"]
 
 [[tool.mypy.overrides]]
-module = ["baselines.*"]
-ignore_errors = true
-
-[[tool.mypy.overrides]]
 module = ["torch_geometric.*", "torch_scatter.*", "torch_sparse.*", "torch_cluster.*", "tqdm.*", "sklearn.*", "lmdb.*", "pytorch_lightning.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "baselines/tests"]
+testpaths = ["tests"]
 addopts = "-ra --strict-markers --cov=src/cliffordstf"
 markers = [
   "integration: integration tests",

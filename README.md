@@ -1,10 +1,10 @@
-# CliffordSTF
+# Geometric algebra meets Cartesian tensors: higher-order equivariance for interatomic potentials
 
-**Geometric algebra meets Cartesian tensors: higher-order equivariance for interatomic potentials**
+Can Polat, Mustafa Kurban, Erchin Serpedin, and Hasan Kurban
 
-CliffordSTF adds rank-two and rank-three symmetric traceless tensors to Clifford multivector message passing. The direct-force network achieved aggregate rMD17 force cosine of 0.507. An edge-only configuration approached the full network in the four-molecule ablation.
+## Abstract
 
-A separate conservative energy model isolates angular order at fixed coefficient count. Replacing scalar neighbour counts with quadrupole correlations reduced mean force MAE from 2.513 to 2.192 kcal/mol/Å across ten rMD17 molecules. Force direction improved in all 40 paired fits. At the larger matched size, rank three gave lower force MAE on three molecules and distance-weighted rank two on seven. Both extensions completed eight 100 fs trajectory starts within the bond-stretch threshold. The original direct-force network crossed the threshold on all eight starts.
+Clifford-algebra interatomic potentials offer a compact equivariant representation, but their three-dimensional multivectors contain only scalar and vector angular channels ($L=0,1$), leaving higher-order channels absent. We investigate whether explicitly supplying these missing channels improves the accuracy of predicted force directions. To this end, we introduce CliffordSTF, which couples Clifford multivectors to symmetric traceless tensors of ranks two and three ($L=2,3$) through closed-form generation and contraction operations, extending their angular representation while retaining geometric-product message passing. The construction supplies explicit higher-order angular features without spherical-harmonic tensor products or Clebsch–Gordan tables. CliffordSTF increases aggregate force cosine similarity on revised MD17 by a factor of $10.0$ and reduces force mean absolute error by $13.9%$ relative to the base model, with lower force error on all ten molecules and unchanged aggregate energy error at the reported precision. The edge-only configuration approached the full network's force cosine in the four-molecule ablation. In conservative energies fitted separately to all ten molecules, replacing scalar neighbour counts with rank-two angle correlations at fixed coefficient count reduced mean force MAE by 12.8% and improved force cosine in all 40 paired fits. At a larger matched coefficient count, rank three gave lower force MAE on three molecules and distance-weighted rank two on seven. Both extensions completed all eight 100 fs trajectory starts within the bond-stretch threshold. The original direct-force network crossed it on every start. Catalyst results remained mixed.
 
 ## Verify the results
 
@@ -54,13 +54,11 @@ Use the corresponding settings in SI Section S13 for OC20 and OC22. The larger r
 
 `load_config` merges packaged defaults, the selected dataset and model YAMLs, an optional `--config` file, and CLI overrides. The CLI supports the existing `legacy` and `lightning` training engines. It writes configuration snapshots, manifests, checkpoints and metrics under `output_root`. The legacy trainer evaluates the best checkpoint on the test loader when training ends; `src/cliffordstf/training/evaluate.py` contains the evaluation routines. GPU training is needed for the reported runs.
 
-`reproduction/` retains the original large-model launch scripts, their training entry point, the source snapshot used by those scripts, and the memory benchmark. These launchers are records of the original CUDA/cloud setup: they require the external `md17_slim_bundle.tgz`, staged source files and the `/root/work` paths shown in the scripts. They are not local download-and-run wrappers. The archived source is retained to preserve the implementation used for those measurements.
-
 ## Development
 
 `src/cliffordstf/` contains the active model, data, training and evaluation package. Run the package tests with `uv run pytest`.
 
-## Citation
+## Preprint citation
 
 ```bibtex
 @article{polat2026geometric,

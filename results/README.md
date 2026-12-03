@@ -5,8 +5,7 @@
 | `conservative_readouts/splits.npz` | Original zero-based rMD17 frame indices. Four development partitions each contain 900 training and 100 validation indices. Partitions share the test frames for a given molecule and comparison. The primary and expanded test sets are disjoint. |
 | `conservative_readouts/fits/*.json` | Molecule-specific coefficients, intercepts, selected ridge penalties and counts for each arm and partition. |
 | `conservative_readouts/scores.json` | Primary and expanded scores. The primary arms are the count control (`lower_720`) and quadrupole replacement (`independent`). The larger arms are `radial_quadrupole` and `octupole`. Aggregate primary means give equal weight to each molecule and partition. |
-| `measurements/` | Confirmation summaries, molecular dynamics, historical angular and neural controls, optimality checks, compact-head checks and hardware measurements accompanying the fitted readouts. |
-| `molecular_runs/` | Per-run training, selection, conditioning, confirmation, timing and verification records. Original identifiers link individual records with the aggregate measurements. |
+| `measurements/` | Confirmation summaries, molecular dynamics, edge-tensor wiring controls, compact-head checks and hardware measurements accompanying the fitted readouts. |
 | `diagnostics/` | Coupling identities, direct-force trajectories, explicit-angle controls, architecture comparisons, transfer and long-training diagnostics. |
 | `benchmarks/` | CliffordSTF rMD17, OC20 and OC22 accuracy, ablations, larger-model evaluations, memory and wall-clock measurements. The external comparison tables are available in the cited papers. |
 

@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from rank2_molecular_screen import indices, make_basis
+from angular_energy_basis import indices, make_basis
 
 ROOT = Path(__file__).resolve().parents[2] / "results" / "conservative_readouts"
 

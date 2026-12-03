@@ -10,23 +10,21 @@
   },
   "molecular_confirmation": {
     "records": [
-      "measurements/*.json",
-      "molecular_runs/**/*.json"
+      "measurements/*.json"
     ],
     "sources": [
-      "experiments/molecular/rank2_molecular_screen.py",
-      "experiments/molecular/rank2_neural_confirmation.py",
-      "experiments/molecular/rank2_neural_dynamics.py"
+      "experiments/molecular/fit_readouts.py",
+      "experiments/molecular/evaluate_edge_tensor_connection.py",
+      "experiments/molecular/conservative_energy_dynamics.py"
     ]
   },
   "architecture_and_controls": {
     "records": [
-      "diagnostics/*.json",
-      "diagnostics/*.jsonl"
+      "diagnostics/*.json"
     ],
     "sources": [
-      "experiments/molecular/rmd17_architecture.py",
-      "experiments/molecular/reviewer_couplings.py"
+      "experiments/molecular/compare_force_architectures.py",
+      "experiments/molecular/clebsch_gordan_verification.py"
     ]
   },
   "historical_benchmarks": {

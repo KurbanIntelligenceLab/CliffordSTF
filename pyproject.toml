@@ -92,7 +92,6 @@ include = [
   "experiments",
   "results",
   "tests",
-  "reproduction",
   "uv.lock",
   "baselines",
   "README.md",

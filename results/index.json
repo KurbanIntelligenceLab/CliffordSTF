@@ -31,8 +31,7 @@
   },
   "historical_benchmarks": {
     "records": [
-      "benchmarks/*.json",
-      "benchmarks/*.csv"
+      "benchmarks/*.json"
     ],
     "settings": "Original recorded training and model fields in source_results.json"
   }

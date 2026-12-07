@@ -1,6 +1,6 @@
 {
   "units": {
-    "energy_mae": "meV",
+    "energy_mae": "kcal/mol",
     "force_cos": "dimensionless",
     "loss_ratio": "final_train_loss / per-molecule median across original twelve MD17_Ablation variants"
   },

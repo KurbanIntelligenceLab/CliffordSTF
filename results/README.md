@@ -9,7 +9,13 @@
 | `diagnostics/` | Coupling identities, direct-force trajectories, explicit-angle controls, architecture comparisons, transfer and long-training diagnostics. |
 | `benchmarks/` | CliffordSTF rMD17, OC20 and OC22 accuracy, ablations, larger-model evaluations, memory and wall-clock measurements. The external comparison tables are available in the cited papers. |
 
-The molecular records use kcal/mol and kcal/mol/Å. Historical benchmark records carry their original units. Weak-force cosine uses reference norm below 1 kcal/mol/Å. An absent weak-force score indicates zero qualifying observations. Historical direct-force and later conservative experiments have distinct frame selections.
+All rMD17 energy errors use kcal/mol and Cartesian force errors use kcal/mol/Å, including the original neural benchmarks, ablations and later molecular experiments. OC20 and OC22 energy and force errors use eV and eV/Å. Force cosine is dimensionless. For compact presentation, values may be divided by 1,000 and explicitly labeled in units of 10³ kcal/mol or 10³ kcal/mol/Å; the JSON records retain native units.
+
+The rMD17 loader and evaluator preserve the native dataset scale; there is no kcal-to-eV conversion or target standardization in the original benchmark path. Earlier summaries incorrectly labeled native values as meV and divided some values by 1000 when reporting them as eV. The corrected summaries are calculated from the unchanged records in `benchmarks/source_results.json`.
+
+In `cliffordstf_accuracy.json`, per-molecule standard deviations use the population convention across four seeds; aggregate standard deviations average those per-molecule values. The ablation summary instead reports the sample standard deviation of six seed-level molecule averages.
+
+Weak-force cosine uses reference norm below 1 kcal/mol/Å. An absent weak-force score indicates zero qualifying observations. Historical direct-force and later conservative experiments have distinct frame selections.
 
 The [rotation, reflection and dynamics record](diagnostics/direct_force_dynamics.json) contains the 24 checkpoints in SI Section S3: ethanol and aspirin, four training seeds, and three models (strict lower-order CliffordIP, `l1`; edge-only, `edge`; full CliffordSTF, `full`). Each `symmetry` entry reports the maximum absolute energy residual (kcal/mol) and force-component residual (kcal/mol/Å), in that order, over eight held-out structures and four axes per rotation angle or four reflection planes. Rotation angles are in degrees and `mirror` denotes reflection. The seed-1 strict lower-order and full-model records also contain the trajectories used in SI Section S13. The [evaluation script](../experiments/molecular/direct_force_dynamics.py) implements the transformations and runs the edge-only and full models with external checkpoints.
 

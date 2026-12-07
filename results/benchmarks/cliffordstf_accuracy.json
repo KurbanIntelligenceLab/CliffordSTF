@@ -224,58 +224,66 @@
     }
   },
   "cliffordstf_rmd17": {
-    "E_agg": 0.0336927294921875,
-    "E_std": 0.015261975190314771,
-    "F_agg": 0.01795394853808852,
-    "F_std": 0.0017602282765334834,
+    "E_agg": 33.6927294921875,
+    "E_std": 15.261975190314772,
+    "F_agg": 17.95394853808852,
+    "F_std": 1.7602282765334833,
     "E_mol": {
-      "aspirin": 0.0284,
-      "azobenzene": 0.0378,
-      "benzene": 0.0278,
-      "ethanol": 0.0109,
-      "malonaldehyde": 0.0261,
-      "naphthalene": 0.019,
-      "paracetamol": 0.0581,
-      "salicylic": 0.0368,
-      "toluene": 0.0553,
-      "uracil": 0.0366
+      "aspirin": 28.4281875,
+      "azobenzene": 37.8469296875,
+      "benzene": 27.8430546875,
+      "ethanol": 10.865568359375,
+      "malonaldehyde": 26.11620703125,
+      "naphthalene": 18.968203125,
+      "paracetamol": 58.1030390625,
+      "salicylic": 36.78325,
+      "toluene": 55.340640625,
+      "uracil": 36.63221484375
     },
     "F_mol": {
-      "aspirin": 0.0212,
-      "azobenzene": 0.0189,
-      "benzene": 0.0092,
-      "ethanol": 0.0155,
-      "malonaldehyde": 0.0184,
-      "naphthalene": 0.0178,
-      "paracetamol": 0.0203,
-      "salicylic": 0.0197,
-      "toluene": 0.0174,
-      "uracil": 0.0212
+      "aspirin": 21.19587409706721,
+      "azobenzene": 18.870530439588762,
+      "benzene": 9.249991166856555,
+      "ethanol": 15.54820311369719,
+      "malonaldehyde": 18.420677745677803,
+      "naphthalene": 17.765442360206887,
+      "paracetamol": 20.257679709879557,
+      "salicylic": 19.65509260050456,
+      "toluene": 17.423758626302085,
+      "uracil": 21.1522355211046
     },
     "E_mol_std": {
-      "aspirin": 0.0064,
-      "azobenzene": 0.0207,
-      "benzene": 0.0186,
-      "ethanol": 0.0073,
-      "malonaldehyde": 0.004,
-      "naphthalene": 0.0118,
-      "paracetamol": 0.0217,
-      "salicylic": 0.0229,
-      "toluene": 0.0305,
-      "uracil": 0.0086
+      "aspirin": 6.425242719226765,
+      "azobenzene": 20.727845186355456,
+      "benzene": 18.598996736968505,
+      "ethanol": 7.325749579959419,
+      "malonaldehyde": 3.9908762409345555,
+      "naphthalene": 11.83497399891236,
+      "paracetamol": 21.66892095333594,
+      "salicylic": 22.914577878185955,
+      "toluene": 30.49832202980864,
+      "uracil": 8.634246579460122
     },
     "F_mol_std": {
-      "aspirin": 0.0005,
-      "azobenzene": 0.0024,
-      "benzene": 0.0009,
-      "ethanol": 0.0032,
-      "malonaldehyde": 0.0026,
-      "naphthalene": 0.0025,
-      "paracetamol": 0.001,
-      "salicylic": 0.0009,
-      "toluene": 0.0028,
-      "uracil": 0.0007
+      "aspirin": 0.5021844186455969,
+      "azobenzene": 2.401809539335864,
+      "benzene": 0.9028912114294662,
+      "ethanol": 3.1759343448382635,
+      "malonaldehyde": 2.598605620921512,
+      "naphthalene": 2.5441692578547945,
+      "paracetamol": 1.034669782987524,
+      "salicylic": 0.8527840294279576,
+      "toluene": 2.840850091377055,
+      "uracil": 0.7483844685168005
     },
-    "seeds": 4
+    "seeds": 4,
+    "units": {
+      "E": "kcal/mol",
+      "F": "kcal/mol/angstrom"
+    },
+    "aggregation": {
+      "mean": "Mean over four seeds within each molecule, then equal mean over ten molecules.",
+      "std": "Population standard deviation over four seeds within each molecule; aggregate std is the mean of those ten standard deviations."
+    }
   }
 }

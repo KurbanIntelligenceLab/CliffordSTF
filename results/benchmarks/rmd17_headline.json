@@ -1,10 +1,10 @@
 {
   "units": {
-    "E": "meV",
-    "F": "meV/angstrom",
+    "E": "kcal/mol",
+    "F": "kcal/mol/angstrom",
     "C": "dimensionless"
   },
-  "rmd17_all_seed_aggregates_meV": [
+  "rmd17_all_seed_aggregates": [
     {
       "model": "clifford_stf_full",
       "F": 17.9539,

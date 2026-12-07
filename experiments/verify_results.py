@@ -59,9 +59,8 @@ def verify_rmd17() -> None:
             }:
                 raise ValueError("Expected four ablation molecules per seed")
             values.append(mean(r[field] for r in selected))
-        # The historical three-decimal summary contains both rounded and truncated cells.
-        check_value(full[metric][0], mean(values), "Full ablation " + metric, 0.001)
-        check_value(full[metric][1], stdev(values), "Full ablation SD " + metric, 0.001)
+        check_value(full[metric][0], round(mean(values), 3), "Full ablation " + metric)
+        check_value(full[metric][1], round(stdev(values), 3), "Full ablation SD " + metric)
 
     stability = json.loads((ROOT / "benchmarks/cross_track_stability.json").read_text())
     if stability["units"]["energy_mae"] != "kcal/mol":

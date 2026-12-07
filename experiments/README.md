@@ -1,6 +1,6 @@
 # Molecular force experiments
 
-From the source checkout, verify the inventory and summarize both fixed-capacity comparisons with `python3 experiments/verify_results.py`.
+From the source checkout, verify the inventory, check the rMD17 summaries against the recorded run metrics, and summarize both fixed-capacity comparisons with `python3 experiments/verify_results.py`.
 
 ## Score the frozen energies
 

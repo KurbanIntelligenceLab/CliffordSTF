@@ -9,7 +9,7 @@
 | `diagnostics/` | Coupling identities, direct-force trajectories, explicit-angle controls, architecture comparisons, transfer and long-training diagnostics. |
 | `benchmarks/` | CliffordSTF rMD17, OC20 and OC22 accuracy, ablations, larger-model evaluations, memory and wall-clock measurements. The external comparison tables are available in the cited papers. |
 
-All rMD17 energy errors use kcal/mol and Cartesian force errors use kcal/mol/Å, including the original neural benchmarks, ablations and later molecular experiments. OC20 and OC22 energy and force errors use eV and eV/Å. Force cosine is dimensionless.
+All rMD17 energy errors use kcal/mol and Cartesian force errors use kcal/mol/Å, including the original neural benchmarks, ablations and later molecular experiments. OC20 and OC22 energy and force errors use eV and eV/Å. Force cosine is dimensionless. For compact presentation, values may be divided by 1,000 and explicitly labeled in units of 10³ kcal/mol or 10³ kcal/mol/Å; the JSON records retain native units.
 
 The rMD17 loader and evaluator preserve the native dataset scale; there is no kcal-to-eV conversion or target standardization in the original benchmark path. Earlier summaries incorrectly labeled native values as meV and divided some values by 1000 when reporting them as eV. The corrected summaries are calculated from the unchanged records in `benchmarks/source_results.json`.
 
